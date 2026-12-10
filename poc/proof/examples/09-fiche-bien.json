@@ -1,0 +1,30 @@
+{
+  "titre": "Fiche d'information du bien",
+  "route": "/gp1-bus/lecture/4121",
+  "corps": {
+    "resultat": {
+      "typeReel": "ficheBien",
+      "ficheBien": {
+        "numeroFiscalLocal": "130010000001",
+        "numeroFiscalTitulaire": null,
+        "adresse": "12 rue de l'Exemple",
+        "ville": "Marseille",
+        "departement": "13",
+        "numeroLot": "78",
+        "referencesCadastrales": null,
+        "surface": 48,
+        "pieces": 2,
+        "natureLocal": "appartement",
+        "titulaire": null,
+        "natureDroit": null
+      }
+    }
+  },
+  "attendu": {
+    "reponse": { "sent": true, "rejected": [] },
+    "gp1Recoit": {
+      "namespace": "folder:PATCH",
+      "args": { "pk": 4121, "data": { "identifiant_fiscal": "130010000001" }, "files": [] }
+    }
+  }
+}

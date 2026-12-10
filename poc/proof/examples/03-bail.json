@@ -1,0 +1,25 @@
+{
+  "titre": "Bail",
+  "route": "/gp1-bus/lecture/4121",
+  "corps": {
+    "resultat": {
+      "typeReel": "bail",
+      "bail": {
+        "loyerMensuel": 750,
+        "chargesMensuelles": 60,
+        "typeCharges": "provision",
+        "depotGarantie": 750,
+        "dateEffet": "2024-01-01",
+        "dureeMois": 36,
+        "meuble": false
+      }
+    }
+  },
+  "attendu": {
+    "reponse": { "sent": true, "rejected": [] },
+    "gp1Recoit": {
+      "namespace": "folder:PATCH",
+      "args": { "pk": 4121, "data": { "rent_price_excluding_charges": 750, "rent_charges_price": 60 }, "files": [] }
+    }
+  }
+}

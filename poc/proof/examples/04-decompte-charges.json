@@ -1,0 +1,29 @@
+{
+  "titre": "Décompte de charges",
+  "route": "/gp1-bus/lecture/4121",
+  "corps": {
+    "resultat": {
+      "typeReel": "charges",
+      "charges": {
+        "typeDocument": "decompte_charges",
+        "lignes": [{ "label": "Eau froide", "annuel": 240, "mensuel": 20 }],
+        "syndic": { "nom": "Cabinet Syndic Exemple", "email": "contact@syndic-exemple.test", "telephone": "04 91 00 00 00" }
+      }
+    }
+  },
+  "attendu": {
+    "reponse": { "sent": true, "rejected": [] },
+    "gp1Recoit": {
+      "namespace": "folder:PATCH",
+      "args": {
+        "pk": 4121,
+        "data": {
+          "syndic_name": "Cabinet Syndic Exemple",
+          "syndic_email": "contact@syndic-exemple.test",
+          "syndic_phone": "04 91 00 00 00"
+        },
+        "files": []
+      }
+    }
+  }
+}

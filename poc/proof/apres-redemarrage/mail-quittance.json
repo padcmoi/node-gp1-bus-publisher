@@ -1,0 +1,41 @@
+{
+  "titre": "plateforme-mail : une quittance ajoutée au même dossier, après le redémarrage de RabbitMQ",
+  "route": "/mail/pieces/4121",
+  "corps": {
+    "namespace": "owner",
+    "description": "Mail de test : quittance",
+    "actorId": "gestionnaire@example.test",
+    "pieces": [
+      {
+        "name": "quittance.pdf",
+        "type": "application/pdf",
+        "category": "Quittance",
+        "base64": "JVBERi0xLjQKJSBRdWl0dGFuY2UgZGUgdGVzdCBkdSBQT0MsIGF1Y3VuZSBkb25uZWUgcmVlbGxlCiUlRU9GCg=="
+      }
+    ]
+  },
+  "attendu": {
+    "reponse": {
+      "sent": true,
+      "via": "ged-messenger",
+      "deposited": ["quittance.pdf"],
+      "already": []
+    },
+    "gp1Recoit": {
+      "namespace": "owner:PATCH",
+      "args": {
+        "pk": 4121,
+        "data": {},
+        "files": [
+          {
+            "category": "Quittance",
+            "filename": "quittance.pdf",
+            "mimeType": "application/pdf",
+            "size": 64,
+            "sha256": "4ed6df82a6b556c13cb0cdeca33474f1305154caaefd39331edb289f87fd9cf0"
+          }
+        ]
+      }
+    }
+  }
+}

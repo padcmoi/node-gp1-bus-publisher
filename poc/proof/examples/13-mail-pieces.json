@@ -1,0 +1,54 @@
+{
+  "titre": "plateforme-mail : RIB et bail d'un mail mis dans GP1, namespace « owner », par GED Messenger",
+  "route": "/mail/pieces/4121",
+  "corps": {
+    "namespace": "owner",
+    "description": "Mail de test : RIB et bail",
+    "actorId": "gestionnaire@example.test",
+    "pieces": [
+      {
+        "name": "rib.pdf",
+        "type": "application/pdf",
+        "category": "RIB",
+        "base64": "JVBERi0xLjQKJSBSSUIgZGUgdGVzdCBkdSBQT0MsIGF1Y3VuZSBkb25uZWUgcmVlbGxlCiUlRU9GCg=="
+      },
+      {
+        "name": "bail.pdf",
+        "type": "application/pdf",
+        "category": "Bail",
+        "base64": "JVBERi0xLjQKJSBCYWlsIGRlIHRlc3QgZHUgUE9DLCBhdWN1bmUgZG9ubmVlIHJlZWxsZQolJUVPRgo="
+      }
+    ]
+  },
+  "attendu": {
+    "reponse": {
+      "sent": true,
+      "via": "ged-messenger",
+      "deposited": ["rib.pdf", "bail.pdf"],
+      "already": []
+    },
+    "gp1Recoit": {
+      "namespace": "owner:PATCH",
+      "args": {
+        "pk": 4121,
+        "data": {},
+        "files": [
+          {
+            "category": "RIB",
+            "filename": "rib.pdf",
+            "mimeType": "application/pdf",
+            "size": 58,
+            "sha256": "cda9d8b04ace7b51432c023ecf27e47188842d68f922256cd90c0014b713625d"
+          },
+          {
+            "category": "Bail",
+            "filename": "bail.pdf",
+            "mimeType": "application/pdf",
+            "size": 59,
+            "sha256": "a1baf9321ba1630739c626f9ed2b0376f5cbbcf1d1502e95ef414149cc457958"
+          }
+        ]
+      }
+    }
+  }
+}

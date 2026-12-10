@@ -1,0 +1,34 @@
+{
+  "titre": "Titre de propriété, code postal mal lu, adresse vide",
+  "route": "/gp1-bus/lecture/4122",
+  "corps": {
+    "resultat": {
+      "typeReel": "acte",
+      "acte": {
+        "typeTitre": "attestation",
+        "adresse": "",
+        "cp": "1300",
+        "ville": "Marseille",
+        "surface": 31,
+        "surfaceCarrez": null,
+        "pieces": 1,
+        "anneeConstruction": null,
+        "copropriete": false,
+        "lots": [],
+        "cadastre": null,
+        "natureDetention": "physique",
+        "detenteurs": [],
+        "dateAcquisition": null,
+        "origineProp": "achat",
+        "notaire": null
+      }
+    }
+  },
+  "attendu": {
+    "reponse": { "sent": true, "rejected": ["zip_code"] },
+    "gp1Recoit": {
+      "namespace": "folder:PATCH",
+      "args": { "pk": 4122, "data": { "city": "Marseille", "area": 31 }, "files": [] }
+    }
+  }
+}

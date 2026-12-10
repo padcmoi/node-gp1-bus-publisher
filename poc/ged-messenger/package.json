@@ -1,0 +1,12 @@
+{
+  "name": "poc-ged-messenger",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.js"
+  },
+  "dependencies": {
+    "amqplib": "^2.4.3"
+  }
+}

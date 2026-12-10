@@ -1,10 +1,9 @@
 {
-  "name": "@naskot/<package-name>",
-  "version": "0.0.0",
-  "description": "<short description>",
+  "name": "@gestionpratique/node-gp1-bus-publisher",
+  "version": "1.0.0-rc.1",
+  "description": "Declare what an application sends to GP1 (namespace, GP1 keys, optional regex per value) and publish it on GP1's RabbitMQ bus",
   "license": "MIT",
   "type": "module",
-  "private": true,
   "main": "dist/index.cjs",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -22,11 +21,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/padcmoi/<repo-name>.git"
+    "url": "git+https://github.com/padcmoi/node-gp1-bus-publisher.git"
   },
-  "homepage": "https://github.com/padcmoi/<repo-name>",
+  "homepage": "https://github.com/padcmoi/node-gp1-bus-publisher",
   "bugs": {
-    "url": "https://github.com/padcmoi/<repo-name>/issues"
+    "url": "https://github.com/padcmoi/node-gp1-bus-publisher/issues"
   },
   "engines": {
     "node": ">=18"
@@ -45,19 +44,24 @@
     "prepublishOnly": "npm run check && npm test && npm run build"
   },
   "keywords": [
-    "node",
-    "typescript",
-    "npm-package"
+    "gp1",
+    "rabbitmq",
+    "amqp",
+    "bus",
+    "publisher",
+    "typescript"
   ],
-  "dependencies": {},
+  "dependencies": {
+    "amqplib": "^2.4.3"
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.6.0",
     "eslint": "^10.2.1",
     "prettier": "^3.8.3",
-    "tsup": "^8.5.0",
+    "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.58.2",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
   }
 }

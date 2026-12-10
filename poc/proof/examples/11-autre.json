@@ -1,0 +1,6 @@
+{
+  "titre": "Fichier lu comme « autre » (pas de déclaration : rien ne part)",
+  "route": "/gp1-bus/lecture/4121",
+  "corps": { "resultat": { "typeReel": "autre" } },
+  "attendu": { "reponse": { "sent": false, "reason": "NO_DECLARATION" }, "gp1Recoit": null }
+}

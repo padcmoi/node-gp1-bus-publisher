@@ -1,0 +1,17 @@
+{
+  "titre": "plateforme-mail : aucune pièce cochée (rien ne part)",
+  "route": "/mail/pieces/4121",
+  "corps": {
+    "namespace": "owner",
+    "description": "Mail de test sans pièce",
+    "actorId": "gestionnaire@example.test",
+    "pieces": []
+  },
+  "attendu": {
+    "reponse": {
+      "sent": false,
+      "reason": "NOTHING_TO_SEND"
+    },
+    "gp1Recoit": null
+  }
+}

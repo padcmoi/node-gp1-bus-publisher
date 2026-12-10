@@ -1,0 +1,11 @@
+{
+  "titre": "RIB (aucun champ GP1 connu : rien ne part)",
+  "route": "/gp1-bus/lecture/4121",
+  "corps": {
+    "resultat": {
+      "typeReel": "rib",
+      "rib": { "titulaire": "Propriétaire Exemple", "adresse": null, "iban": "FR7600000000000000000000000", "bic": "EXEMFRPP" }
+    }
+  },
+  "attendu": { "reponse": { "sent": false, "reason": "NOTHING_TO_SEND" }, "gp1Recoit": null }
+}

@@ -1,0 +1,32 @@
+{
+  "titre": "plateforme-mail : les mêmes pièces mises une 2e fois (GED Messenger les a, rien ne repart)",
+  "route": "/mail/pieces/4121",
+  "corps": {
+    "namespace": "owner",
+    "description": "Mail de test : RIB et bail",
+    "actorId": "gestionnaire@example.test",
+    "pieces": [
+      {
+        "name": "rib.pdf",
+        "type": "application/pdf",
+        "category": "RIB",
+        "base64": "JVBERi0xLjQKJSBSSUIgZGUgdGVzdCBkdSBQT0MsIGF1Y3VuZSBkb25uZWUgcmVlbGxlCiUlRU9GCg=="
+      },
+      {
+        "name": "bail.pdf",
+        "type": "application/pdf",
+        "category": "Bail",
+        "base64": "JVBERi0xLjQKJSBCYWlsIGRlIHRlc3QgZHUgUE9DLCBhdWN1bmUgZG9ubmVlIHJlZWxsZQolJUVPRgo="
+      }
+    ]
+  },
+  "attendu": {
+    "reponse": {
+      "sent": false,
+      "via": "ged-messenger",
+      "deposited": [],
+      "already": ["rib.pdf", "bail.pdf"]
+    },
+    "gp1Recoit": null
+  }
+}

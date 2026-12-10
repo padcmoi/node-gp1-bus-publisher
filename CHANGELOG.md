@@ -1,9 +1,11 @@
 # CHANGELOG
 
-## [Unreleased]
+## [1.0.0-rc.1] - 2026-12-10
 
 ### Added
 
+- The publish workflow takes a prerelease tag (`1.0.0-rc.1`): it goes out as `next` while a stable version is `latest`, as `latest` otherwise, and the npm identity of the package (`repository.url` in its `git+https` form) (10-12-2026)
+- The library: `Gp1BusPublisher`, instantiated once by the application's service, the bridge between the library and the application (`Gp1BusService`), with the queue that receives everything it publishes and its broker, read from the application's .env and kept by its module, which injects them into the service, and its dependencies (`new Gp1BusPublisher({ queue, protocol?, host, port?, user, password, vhost?, declarations, gedMessenger?, logger? })`, the broker given field by field); a declaration per business document (`defineGp1Declaration`, the list with `defineGp1Declarations`): the input it matches, what it reads from it, the GP1 namespace, fixed or read from the input, the method, the GP1 keys with their values, an optional regex per key and optional files; the library picks the declaration of each input, publishes its values on the queue, leaving out unread values and values their regex refuses, and hands a declaration with files to GED Messenger, which keeps them and delivers values and files to GP1 in one message (asset found or created, a file already held not deposited again, one deposit per category, then processed); with its README, NestJS and Express guides and a POC that proves it (`poc/prove.sh`): a NestJS application (Nest CLI, `poc/nestjs-app`) holding Parcours PPT's `gp1-bus` module and plateforme-mail's, module, service and declarations, sends 15 examples through RabbitMQ and a GED Messenger stand-in to a stand-in for GP1's bus, every key and every file received is checked, each file downloaded from its link, then again after a broker restart (10-12-2026)
 - The context of the request behind the library, in French: declare a business document, its GP1 namespace, its GP1 keys with their values and an optional regex per value, then publish on GP1's RabbitMQ bus (`docs/context/request.md`) (10-12-2026)
 
 ## [0.0.0] - 2026-04-23

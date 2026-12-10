@@ -1,0 +1,38 @@
+{
+  "titre": "Diagnostics (DPE)",
+  "route": "/gp1-bus/lecture/4121",
+  "corps": {
+    "resultat": {
+      "typeReel": "diagnostic",
+      "diagnostics": {
+        "diagnosticsPresents": [
+          {
+            "type": "dpe",
+            "dateRealisation": "2024-05-13",
+            "validiteAffichee": "2034-05-12",
+            "resume": "DPE D, GES B",
+            "conclusion": null
+          },
+          { "type": "elec", "dateRealisation": "2024-05-13", "validiteAffichee": null, "resume": null, "conclusion": null }
+        ],
+        "dpe": {
+          "classeEnergie": "D",
+          "classeGes": "B",
+          "consommationEnergie": 210,
+          "emissionsGes": 9,
+          "surfaceHabitable": 48.5,
+          "anneeConstruction": 1965,
+          "validite": "2034-05-12",
+          "numeroAdeme": null
+        }
+      }
+    }
+  },
+  "attendu": {
+    "reponse": { "sent": true, "rejected": [] },
+    "gp1Recoit": {
+      "namespace": "folder:PATCH",
+      "args": { "pk": 4121, "data": { "dpe": "D", "date_dpe": "2024-05-13", "date_limit_dpe": "2034-05-12" }, "files": [] }
+    }
+  }
+}
