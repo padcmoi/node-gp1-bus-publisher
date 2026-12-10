@@ -22,7 +22,7 @@ KEEP=1 ./prove.sh   # leaves the stack running
    application.
 2. Sends every example of `proof/examples/` and checks, for each: the answer (`sent`, `reason`, `processed`,
    `deposited`, `already`, the keys held back by their check; a Parcours folder answers how many deliveries left
-   in `processed`), then the message delivered to GP1, key for key and
+   in `processed`; every reading of a Parcours folder also reaches GP1 whole, by its GED piece, under `lectures`), then the message delivered to GP1, key for key and
    file for file, each file downloaded from its link and its sha256 checked. Exactly the expected messages, nothing
    else.
 3. Restarts GED Messenger and proves again that values and files still reach GP1
@@ -36,9 +36,9 @@ KEEP=1 ./prove.sh   # leaves the stack running
 | 04, 05 décompte de charges | `/gp1-ged-messenger/dossier/4121`, `4123` | the syndic, and a malformed email held back               |
 | 06, 07 diagnostics         | `/gp1-ged-messenger/dossier/4121`, `4124` | the DPE, and class H held back                            |
 | 08 Kbis, 09 fiche bien     | `/gp1-ged-messenger/dossier/4125`, `4121` | one key each                                              |
-| 10 RIB                     | `/gp1-ged-messenger/dossier/4121`         | no GP1 key: nothing leaves, no call                       |
-| 11 autre                   | `/gp1-ged-messenger/dossier/4121`         | no declaration: nothing leaves                            |
-| 12 bail rien lu            | `/gp1-ged-messenger/dossier/4121`         | nothing read: nothing leaves                              |
+| 10 RIB                     | `/gp1-ged-messenger/dossier/4121`         | no GP1 key: the reading leaves whole, under `lectures`    |
+| 11 autre                   | `/gp1-ged-messenger/dossier/4121`         | no declaration: the reading leaves whole, too             |
+| 12 bail rien lu            | `/gp1-ged-messenger/dossier/4121`         | no GP1 key read: the reading leaves whole                 |
 | 13 pièces d'un mail        | `/mail/pieces/4121`                       | two PDFs deposited under their categories, delivered      |
 | 14 mêmes pièces            | `/mail/pieces/4121`                       | already held: nothing deposited, nothing processed        |
 | 15 aucune pièce            | `/mail/pieces/4121`                       | `NOTHING_TO_SEND`                                         |

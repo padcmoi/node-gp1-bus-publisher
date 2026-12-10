@@ -2,35 +2,38 @@
   "titre": "Titre de propriété, tout lu",
   "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultats": [
+    "lectures": [
       {
-        "typeReel": "acte",
-        "acte": {
-          "typeTitre": "acte_complet",
-          "adresse": "12 rue de l'Exemple",
-          "cp": "13001",
-          "ville": "Marseille",
-          "surface": 48.5,
-          "surfaceCarrez": 47.9,
-          "pieces": 2,
-          "anneeConstruction": 1965,
-          "copropriete": true,
-          "lots": [
-            {
-              "num": "78",
-              "nature": "appartement"
-            },
-            {
-              "num": "216",
-              "nature": "cave"
-            }
-          ],
-          "cadastre": null,
-          "natureDetention": "physique",
-          "detenteurs": [],
-          "dateAcquisition": "2019-06-14",
-          "origineProp": "achat",
-          "notaire": null
+        "piece": "app_folder.4121.acte",
+        "resultat": {
+          "typeReel": "acte",
+          "acte": {
+            "typeTitre": "acte_complet",
+            "adresse": "12 rue de l'Exemple",
+            "cp": "13001",
+            "ville": "Marseille",
+            "surface": 48.5,
+            "surfaceCarrez": 47.9,
+            "pieces": 2,
+            "anneeConstruction": 1965,
+            "copropriete": true,
+            "lots": [
+              {
+                "num": "78",
+                "nature": "appartement"
+              },
+              {
+                "num": "216",
+                "nature": "cave"
+              }
+            ],
+            "cadastre": null,
+            "natureDetention": "physique",
+            "detenteurs": [],
+            "dateAcquisition": "2019-06-14",
+            "origineProp": "achat",
+            "notaire": null
+          }
         }
       }
     ]
@@ -50,7 +53,39 @@
           "city": "Marseille",
           "area": 48.5,
           "type_propriete": "copropriete",
-          "numero_lots_copropriete": "78, 216"
+          "numero_lots_copropriete": "78, 216",
+          "lectures": {
+            "app_folder.4121.acte": {
+              "typeReel": "acte",
+              "acte": {
+                "typeTitre": "acte_complet",
+                "adresse": "12 rue de l'Exemple",
+                "cp": "13001",
+                "ville": "Marseille",
+                "surface": 48.5,
+                "surfaceCarrez": 47.9,
+                "pieces": 2,
+                "anneeConstruction": 1965,
+                "copropriete": true,
+                "lots": [
+                  {
+                    "num": "78",
+                    "nature": "appartement"
+                  },
+                  {
+                    "num": "216",
+                    "nature": "cave"
+                  }
+                ],
+                "cadastre": null,
+                "natureDetention": "physique",
+                "detenteurs": [],
+                "dateAcquisition": "2019-06-14",
+                "origineProp": "achat",
+                "notaire": null
+              }
+            }
+          }
         },
         "files": []
       }

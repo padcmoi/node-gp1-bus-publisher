@@ -1,23 +1,45 @@
 {
-  "titre": "RIB (aucun champ GP1 connu : rien ne part)",
+  "titre": "RIB (aucune clé GP1 : la lecture part entière, sous lectures)",
   "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultats": [
+    "lectures": [
       {
-        "typeReel": "rib",
-        "rib": {
-          "titulaire": "Propriétaire Exemple",
-          "adresse": null,
-          "iban": "FR7600000000000000000000000",
-          "bic": "EXEMFRPP"
+        "piece": "app_folder.4121.rib",
+        "resultat": {
+          "typeReel": "rib",
+          "rib": {
+            "titulaire": "Propriétaire Exemple",
+            "adresse": null,
+            "iban": "FR7600000000000000000000000",
+            "bic": "EXEMFRPP"
+          }
         }
       }
     ]
   },
   "attendu": {
     "reponse": {
-      "processed": 0
+      "processed": 1
     },
-    "gp1Recoit": null
+    "gp1Recoit": {
+      "namespace": "folder:PATCH",
+      "args": {
+        "pk": 4121,
+        "data": {
+          "lectures": {
+            "app_folder.4121.rib": {
+              "typeReel": "rib",
+              "rib": {
+                "titulaire": "Propriétaire Exemple",
+                "adresse": null,
+                "iban": "FR7600000000000000000000000",
+                "bic": "EXEMFRPP"
+              }
+            }
+          }
+        },
+        "files": []
+      }
+    }
   }
 }

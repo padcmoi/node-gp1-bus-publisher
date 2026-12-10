@@ -18,3 +18,12 @@ import type { DocumentReading, TitleDeedExtraction } from "@gestionpratique/gest
 export type ResultatLu = DocumentReading & {
   acte?: TitleDeedExtraction | null;
 };
+
+/** A reading of the folder and the GED piece it was read for (`app_folder.3313.rib`). */
+export type LectureDuDossier = { piece: string; resultat: ResultatLu };
+
+/** The whole folder, every reading of it by its piece: what `envois/dossier.envoi.ts` sends to GP1 as it is. */
+export type DossierLu = { lectures: readonly LectureDuDossier[] };
+
+/** What the library is handed: each reading, for the GP1 keys of its kind, and the whole folder. */
+export type EntreeGp1 = ResultatLu | DossierLu;

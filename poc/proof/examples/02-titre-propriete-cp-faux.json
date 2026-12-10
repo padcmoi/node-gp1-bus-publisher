@@ -2,26 +2,29 @@
   "titre": "Titre de propriété, code postal mal lu, adresse vide",
   "route": "/gp1-ged-messenger/dossier/4122",
   "corps": {
-    "resultats": [
+    "lectures": [
       {
-        "typeReel": "acte",
-        "acte": {
-          "typeTitre": "attestation",
-          "adresse": "",
-          "cp": "1300",
-          "ville": "Marseille",
-          "surface": 31,
-          "surfaceCarrez": null,
-          "pieces": 1,
-          "anneeConstruction": null,
-          "copropriete": false,
-          "lots": [],
-          "cadastre": null,
-          "natureDetention": "physique",
-          "detenteurs": [],
-          "dateAcquisition": null,
-          "origineProp": "achat",
-          "notaire": null
+        "piece": "app_folder.4122.acte",
+        "resultat": {
+          "typeReel": "acte",
+          "acte": {
+            "typeTitre": "attestation",
+            "adresse": "",
+            "cp": "1300",
+            "ville": "Marseille",
+            "surface": 31,
+            "surfaceCarrez": null,
+            "pieces": 1,
+            "anneeConstruction": null,
+            "copropriete": false,
+            "lots": [],
+            "cadastre": null,
+            "natureDetention": "physique",
+            "detenteurs": [],
+            "dateAcquisition": null,
+            "origineProp": "achat",
+            "notaire": null
+          }
         }
       }
     ]
@@ -37,7 +40,30 @@
         "pk": 4122,
         "data": {
           "city": "Marseille",
-          "area": 31
+          "area": 31,
+          "lectures": {
+            "app_folder.4122.acte": {
+              "typeReel": "acte",
+              "acte": {
+                "typeTitre": "attestation",
+                "adresse": "",
+                "cp": "1300",
+                "ville": "Marseille",
+                "surface": 31,
+                "surfaceCarrez": null,
+                "pieces": 1,
+                "anneeConstruction": null,
+                "copropriete": false,
+                "lots": [],
+                "cadastre": null,
+                "natureDetention": "physique",
+                "detenteurs": [],
+                "dateAcquisition": null,
+                "origineProp": "achat",
+                "notaire": null
+              }
+            }
+          }
         },
         "files": []
       }

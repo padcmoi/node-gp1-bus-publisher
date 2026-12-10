@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Inject, Injectable, Logger } from "@nestjs/common";
 import { Gp1GedMessengerPublisher } from "@gestionpratique/node-gp1-bus-publisher";
-import type { ResultatLu } from "./envoi-gp1.js";
+import type { EntreeGp1, LectureDuDossier } from "./envoi-gp1.js";
 import { ENVOIS_GP1 } from "./envois/index.js";
 import { GP1_GED_MESSENGER_OPTIONS, type Gp1GedMessengerModuleOptions } from "./gp1-ged-messenger.options.js";
 
@@ -13,8 +13,9 @@ const NOTHING_TO_SAY = new Set(["NO_DECLARATION", "NOTHING_READ", "NOTHING_TO_SE
 /**
  * THE BRIDGE BETWEEN THE LIBRARY (@gestionpratique/node-gp1-bus-publisher) AND PARCOURS.
  *
- * A folder goes to GP1 whole, in ONE delivery, each time it is sent: every reading of it, joined by the library
- * (`sendAll`), never one delivery per piece read, and every value even when GP1 already has it.
+ * A folder goes to GP1 whole, in ONE delivery, each time it is sent: the GP1 keys of every reading and every reading
+ * itself, joined by the library (`sendAll`), never one delivery per piece read, and every value even when GP1 already
+ * has it.
  *
  * It receives from Gp1GedMessengerModule GP1 GED Messenger's base address and key, and instantiates the library once
  * with them and its dependencies: every declaration of `envois/`, the asset of a folder, and the logger. The asset is
@@ -22,12 +23,12 @@ const NOTHING_TO_SAY = new Set(["NO_DECLARATION", "NOTHING_READ", "NOTHING_TO_SE
  */
 @Injectable()
 export class Gp1GedMessengerService {
-  private readonly publisher: Gp1GedMessengerPublisher<ResultatLu>;
+  private readonly publisher: Gp1GedMessengerPublisher<EntreeGp1>;
   /** When each folder was last synchronised, to refuse the next one within the minute. */
   private readonly synchronised = new Map<number, number>();
 
   constructor(@Inject(GP1_GED_MESSENGER_OPTIONS) options: Gp1GedMessengerModuleOptions) {
-    this.publisher = new Gp1GedMessengerPublisher<ResultatLu>({
+    this.publisher = new Gp1GedMessengerPublisher<EntreeGp1>({
       apiBase: options.apiBase,
       apiKey: options.apiKey,
       declarations: ENVOIS_GP1,
@@ -37,15 +38,15 @@ export class Gp1GedMessengerService {
   }
 
   /** Sends a folder whose reading is over: every reading of it, in one delivery. */
-  sendFolder(numero: number, resultats: readonly ResultatLu[]) {
-    return this.deliver(numero, resultats);
+  sendFolder(numero: number, lectures: readonly LectureDuDossier[]) {
+    return this.deliver(numero, lectures);
   }
 
   /**
    * Sends again every reading of a folder at once, asked from its screen. Refused with 429 within a minute of the
    * last one, the seconds left said.
    */
-  async synchronise(numero: number, resultats: readonly ResultatLu[]) {
+  async synchronise(numero: number, lectures: readonly LectureDuDossier[]) {
     const now = Date.now();
     for (const [folder, at] of this.synchronised) if (now - at >= SYNC_INTERVAL_MS) this.synchronised.delete(folder);
     const last = this.synchronised.get(numero);
@@ -57,14 +58,18 @@ export class Gp1GedMessengerService {
       );
     }
     this.synchronised.set(numero, now);
-    return this.deliver(numero, resultats);
+    return this.deliver(numero, lectures);
   }
 
-  /** One delivery per GP1 namespace of the folder, and what left: the keys, those a check held back, the refusals. */
-  private async deliver(numero: number, resultats: readonly ResultatLu[]) {
-    const answers = await this.publisher.sendAll(numero, resultats);
+  /**
+   * One delivery: the GP1 keys of each reading and the whole folder, every reading of it (`envois/dossier.envoi.ts`),
+   * and what left: the keys, those a check held back, the refusals.
+   */
+  private async deliver(numero: number, lectures: readonly LectureDuDossier[]) {
+    const entrees: EntreeGp1[] = lectures.length ? [...lectures.map((lecture) => lecture.resultat), { lectures }] : [];
+    const answers = await this.publisher.sendAll(numero, entrees);
     return {
-      readings: resultats.length,
+      readings: lectures.length,
       processed: answers.filter((answer) => answer.processed).length,
       keys: [...new Set(answers.flatMap((answer) => (answer.sent ? answer.keys : [])))],
       rejected: answers.flatMap((answer) => answer.rejected),

@@ -1,17 +1,33 @@
 {
-  "titre": "Fichier lu comme « autre » (pas de déclaration : rien ne part)",
+  "titre": "Fichier lu comme « autre » (aucune clé GP1 : la lecture part entière)",
   "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultats": [
+    "lectures": [
       {
-        "typeReel": "autre"
+        "piece": "app_folder.4121.autre",
+        "resultat": {
+          "typeReel": "autre"
+        }
       }
     ]
   },
   "attendu": {
     "reponse": {
-      "processed": 0
+      "processed": 1
     },
-    "gp1Recoit": null
+    "gp1Recoit": {
+      "namespace": "folder:PATCH",
+      "args": {
+        "pk": 4121,
+        "data": {
+          "lectures": {
+            "app_folder.4121.autre": {
+              "typeReel": "autre"
+            }
+          }
+        },
+        "files": []
+      }
+    }
   }
 }

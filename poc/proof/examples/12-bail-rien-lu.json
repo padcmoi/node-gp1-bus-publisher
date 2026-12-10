@@ -1,17 +1,33 @@
 {
-  "titre": "Bail dont l'IA n'a rien lu",
+  "titre": "Bail dont l'IA n'a rien lu (aucune clé GP1 : la lecture part entière)",
   "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultats": [
+    "lectures": [
       {
-        "typeReel": "bail"
+        "piece": "app_folder.4121.bail",
+        "resultat": {
+          "typeReel": "bail"
+        }
       }
     ]
   },
   "attendu": {
     "reponse": {
-      "processed": 0
+      "processed": 1
     },
-    "gp1Recoit": null
+    "gp1Recoit": {
+      "namespace": "folder:PATCH",
+      "args": {
+        "pk": 4121,
+        "data": {
+          "lectures": {
+            "app_folder.4121.bail": {
+              "typeReel": "bail"
+            }
+          }
+        },
+        "files": []
+      }
+    }
   }
 }

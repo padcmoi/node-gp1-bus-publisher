@@ -2,22 +2,25 @@
   "titre": "Kbis",
   "route": "/gp1-ged-messenger/dossier/4125",
   "corps": {
-    "resultats": [
+    "lectures": [
       {
-        "typeReel": "kbis",
-        "kbis": {
-          "raisonSociale": "SCI EXEMPLE",
-          "formeJuridique": "SCI",
-          "siren": "000000000",
-          "capital": "1000 EUR",
-          "siege": "1 rue de l'Exemple 13001 Marseille",
-          "representants": [
-            {
-              "nom": "Gérant Exemple",
-              "qualite": "gérant"
-            }
-          ],
-          "dateExtrait": "2026-11-02"
+        "piece": "app_folder.4125.kbis",
+        "resultat": {
+          "typeReel": "kbis",
+          "kbis": {
+            "raisonSociale": "SCI EXEMPLE",
+            "formeJuridique": "SCI",
+            "siren": "000000000",
+            "capital": "1000 EUR",
+            "siege": "1 rue de l'Exemple 13001 Marseille",
+            "representants": [
+              {
+                "nom": "Gérant Exemple",
+                "qualite": "gérant"
+              }
+            ],
+            "dateExtrait": "2026-11-02"
+          }
         }
       }
     ]
@@ -32,7 +35,26 @@
       "args": {
         "pk": 4125,
         "data": {
-          "society": "SCI EXEMPLE"
+          "society": "SCI EXEMPLE",
+          "lectures": {
+            "app_folder.4125.kbis": {
+              "typeReel": "kbis",
+              "kbis": {
+                "raisonSociale": "SCI EXEMPLE",
+                "formeJuridique": "SCI",
+                "siren": "000000000",
+                "capital": "1000 EUR",
+                "siege": "1 rue de l'Exemple 13001 Marseille",
+                "representants": [
+                  {
+                    "nom": "Gérant Exemple",
+                    "qualite": "gérant"
+                  }
+                ],
+                "dateExtrait": "2026-11-02"
+              }
+            }
+          }
         },
         "files": []
       }

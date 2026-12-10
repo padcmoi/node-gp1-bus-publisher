@@ -2,16 +2,19 @@
   "titre": "Décompte de charges, e-mail du syndic mal lu",
   "route": "/gp1-ged-messenger/dossier/4123",
   "corps": {
-    "resultats": [
+    "lectures": [
       {
-        "typeReel": "charges",
-        "charges": {
-          "typeDocument": "appel_de_fonds",
-          "lignes": [],
-          "syndic": {
-            "nom": "Cabinet Syndic Exemple",
-            "email": "contact@syndic",
-            "telephone": null
+        "piece": "app_folder.4123.charges",
+        "resultat": {
+          "typeReel": "charges",
+          "charges": {
+            "typeDocument": "appel_de_fonds",
+            "lignes": [],
+            "syndic": {
+              "nom": "Cabinet Syndic Exemple",
+              "email": "contact@syndic",
+              "telephone": null
+            }
           }
         }
       }
@@ -27,7 +30,21 @@
       "args": {
         "pk": 4123,
         "data": {
-          "syndic_name": "Cabinet Syndic Exemple"
+          "syndic_name": "Cabinet Syndic Exemple",
+          "lectures": {
+            "app_folder.4123.charges": {
+              "typeReel": "charges",
+              "charges": {
+                "typeDocument": "appel_de_fonds",
+                "lignes": [],
+                "syndic": {
+                  "nom": "Cabinet Syndic Exemple",
+                  "email": "contact@syndic",
+                  "telephone": null
+                }
+              }
+            }
+          }
         },
         "files": []
       }

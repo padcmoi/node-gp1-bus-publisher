@@ -2,22 +2,25 @@
   "titre": "Décompte de charges",
   "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultats": [
+    "lectures": [
       {
-        "typeReel": "charges",
-        "charges": {
-          "typeDocument": "decompte_charges",
-          "lignes": [
-            {
-              "label": "Eau froide",
-              "annuel": 240,
-              "mensuel": 20
+        "piece": "app_folder.4121.charges",
+        "resultat": {
+          "typeReel": "charges",
+          "charges": {
+            "typeDocument": "decompte_charges",
+            "lignes": [
+              {
+                "label": "Eau froide",
+                "annuel": 240,
+                "mensuel": 20
+              }
+            ],
+            "syndic": {
+              "nom": "Cabinet Syndic Exemple",
+              "email": "contact@syndic-exemple.test",
+              "telephone": "04 91 00 00 00"
             }
-          ],
-          "syndic": {
-            "nom": "Cabinet Syndic Exemple",
-            "email": "contact@syndic-exemple.test",
-            "telephone": "04 91 00 00 00"
           }
         }
       }
@@ -35,7 +38,27 @@
         "data": {
           "syndic_name": "Cabinet Syndic Exemple",
           "syndic_email": "contact@syndic-exemple.test",
-          "syndic_phone": "04 91 00 00 00"
+          "syndic_phone": "04 91 00 00 00",
+          "lectures": {
+            "app_folder.4121.charges": {
+              "typeReel": "charges",
+              "charges": {
+                "typeDocument": "decompte_charges",
+                "lignes": [
+                  {
+                    "label": "Eau froide",
+                    "annuel": 240,
+                    "mensuel": 20
+                  }
+                ],
+                "syndic": {
+                  "nom": "Cabinet Syndic Exemple",
+                  "email": "contact@syndic-exemple.test",
+                  "telephone": "04 91 00 00 00"
+                }
+              }
+            }
+          }
         },
         "files": []
       }

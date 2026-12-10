@@ -2,22 +2,25 @@
   "titre": "Fiche d'information du bien",
   "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultats": [
+    "lectures": [
       {
-        "typeReel": "ficheBien",
-        "ficheBien": {
-          "numeroFiscalLocal": "130010000001",
-          "numeroFiscalTitulaire": null,
-          "adresse": "12 rue de l'Exemple",
-          "ville": "Marseille",
-          "departement": "13",
-          "numeroLot": "78",
-          "referencesCadastrales": null,
-          "surface": 48,
-          "pieces": 2,
-          "natureLocal": "appartement",
-          "titulaire": null,
-          "natureDroit": null
+        "piece": "app_folder.4121.ficheBien",
+        "resultat": {
+          "typeReel": "ficheBien",
+          "ficheBien": {
+            "numeroFiscalLocal": "130010000001",
+            "numeroFiscalTitulaire": null,
+            "adresse": "12 rue de l'Exemple",
+            "ville": "Marseille",
+            "departement": "13",
+            "numeroLot": "78",
+            "referencesCadastrales": null,
+            "surface": 48,
+            "pieces": 2,
+            "natureLocal": "appartement",
+            "titulaire": null,
+            "natureDroit": null
+          }
         }
       }
     ]
@@ -32,7 +35,26 @@
       "args": {
         "pk": 4121,
         "data": {
-          "identifiant_fiscal": "130010000001"
+          "identifiant_fiscal": "130010000001",
+          "lectures": {
+            "app_folder.4121.ficheBien": {
+              "typeReel": "ficheBien",
+              "ficheBien": {
+                "numeroFiscalLocal": "130010000001",
+                "numeroFiscalTitulaire": null,
+                "adresse": "12 rue de l'Exemple",
+                "ville": "Marseille",
+                "departement": "13",
+                "numeroLot": "78",
+                "referencesCadastrales": null,
+                "surface": 48,
+                "pieces": 2,
+                "natureLocal": "appartement",
+                "titulaire": null,
+                "natureDroit": null
+              }
+            }
+          }
         },
         "files": []
       }

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.0.0-rc.6] - 2026-12-10
+
+### Changed
+
+- The POC's Parcours PPT module sends everything extracted: every reading of the folder, whole, by its GED piece, under `lectures` (`envois/dossier.envoi.ts`), with the GP1 keys of each reading, in the same delivery; the routes take `{ lectures: [{ piece, resultat }] }`; a RIB, a file read as `autre` and a lease with nothing read leave within the folder (10-12-2026)
+
 ## [1.0.0-rc.5] - 2026-12-10
 
 ### Changed

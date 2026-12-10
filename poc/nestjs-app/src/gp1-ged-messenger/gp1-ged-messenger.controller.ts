@@ -1,15 +1,17 @@
 /**
  * THE KEYS AND VALUES READ BY THE AI, PUT IN GP1 THROUGH GP1 GED MESSENGER.
  *
- *   POST /gp1-ged-messenger/dossier/:numero                  { resultats }    a folder whose reading is over, in one delivery
- *   POST /gp1-ged-messenger/dossier/:numero/synchronisation  { resultats }    the same, asked from its screen, once a minute
+ *   POST /gp1-ged-messenger/dossier/:numero                  { lectures }    a folder whose reading is over, in one delivery
+ *   POST /gp1-ged-messenger/dossier/:numero/synchronisation  { lectures }    the same, asked from its screen, once a minute
+ *
+ * `lectures`: every reading of the folder, `{ piece, resultat }`, the GED piece and its reading as the screen shows it.
  *
  * Called by the Nitro server with every reading of a folder: once the extraction API says its reading is over, or
  * when its screen asks for a synchronisation. The readings stay the Nitro's: nothing is kept here.
  * Gp1GedMessengerService picks its declaration in `envois/` and puts its values in GED Messenger.
  */
 import { BadRequestException, Body, Controller, HttpCode, Param, Post } from "@nestjs/common";
-import type { ResultatLu } from "./envoi-gp1.js";
+import type { LectureDuDossier, ResultatLu } from "./envoi-gp1.js";
 import { Gp1GedMessengerService } from "./gp1-ged-messenger.service.js";
 
 function estResultatLu(valeur: unknown): valeur is ResultatLu {
@@ -22,9 +24,20 @@ function pkDe(numero: string) {
   return pk;
 }
 
-function resultatsDe(corps: { resultats?: unknown }) {
-  if (!Array.isArray(corps.resultats)) throw new BadRequestException("resultats is missing");
-  return corps.resultats.filter(estResultatLu);
+function estLectureDuDossier(valeur: unknown): valeur is LectureDuDossier {
+  return (
+    typeof valeur === "object" &&
+    valeur !== null &&
+    "piece" in valeur &&
+    typeof valeur.piece === "string" &&
+    "resultat" in valeur &&
+    estResultatLu(valeur.resultat)
+  );
+}
+
+function lecturesDe(corps: { lectures?: unknown }) {
+  if (!Array.isArray(corps.lectures)) throw new BadRequestException("lectures is missing");
+  return corps.lectures.filter(estLectureDuDossier);
 }
 
 @Controller("gp1-ged-messenger")
@@ -33,13 +46,13 @@ export class Gp1GedMessengerController {
 
   @Post("dossier/:numero")
   @HttpCode(200)
-  async dossier(@Param("numero") numero: string, @Body() corps: { resultats?: unknown }) {
-    return this.gp1GedMessenger.sendFolder(pkDe(numero), resultatsDe(corps));
+  async dossier(@Param("numero") numero: string, @Body() corps: { lectures?: unknown }) {
+    return this.gp1GedMessenger.sendFolder(pkDe(numero), lecturesDe(corps));
   }
 
   @Post("dossier/:numero/synchronisation")
   @HttpCode(200)
-  async synchronisation(@Param("numero") numero: string, @Body() corps: { resultats?: unknown }) {
-    return this.gp1GedMessenger.synchronise(pkDe(numero), resultatsDe(corps));
+  async synchronisation(@Param("numero") numero: string, @Body() corps: { lectures?: unknown }) {
+    return this.gp1GedMessenger.synchronise(pkDe(numero), lecturesDe(corps));
   }
 }
