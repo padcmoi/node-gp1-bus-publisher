@@ -23,9 +23,9 @@
   "attendu": {
     "reponse": {
       "sent": true,
-      "via": "ged-messenger",
       "deposited": ["rib.pdf", "bail.pdf"],
-      "already": []
+      "already": [],
+      "processed": true
     },
     "gp1Recoit": {
       "namespace": "owner:PATCH",

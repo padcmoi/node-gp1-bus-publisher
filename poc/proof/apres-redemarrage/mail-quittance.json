@@ -1,5 +1,5 @@
 {
-  "titre": "plateforme-mail : une quittance ajoutée au même dossier, après le redémarrage de RabbitMQ",
+  "titre": "plateforme-mail : une quittance ajoutée au même dossier, après le redémarrage de GED Messenger",
   "route": "/mail/pieces/4121",
   "corps": {
     "namespace": "owner",
@@ -17,9 +17,9 @@
   "attendu": {
     "reponse": {
       "sent": true,
-      "via": "ged-messenger",
       "deposited": ["quittance.pdf"],
-      "already": []
+      "already": [],
+      "processed": true
     },
     "gp1Recoit": {
       "namespace": "owner:PATCH",

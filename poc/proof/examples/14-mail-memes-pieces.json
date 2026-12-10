@@ -22,10 +22,10 @@
   },
   "attendu": {
     "reponse": {
-      "sent": false,
-      "via": "ged-messenger",
+      "sent": true,
       "deposited": [],
-      "already": ["rib.pdf", "bail.pdf"]
+      "already": ["rib.pdf", "bail.pdf"],
+      "processed": false
     },
     "gp1Recoit": null
   }

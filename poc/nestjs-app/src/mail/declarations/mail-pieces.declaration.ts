@@ -11,8 +11,8 @@ export interface MailPieces {
 
 // THE PIECES OF A MAIL PUT IN GP1 (owner, 27/10/2026: "il faut implémenter mettre dans GP1, donc sur GED Messenger"):
 // under the folder, in the namespace they were ticked for, with the verb GP1 receives them under, PATCH, since they are
-// added to a folder that exists. No value goes with them: no GP1 field is read in a mail. The files go through GED
-// Messenger, which keeps them and gives GP1 the link to each; its asset is described by the mail's subject, its person at
+// added to a folder that exists. Files only, no key: no GP1 field is read in a mail yet; a `keys` added here would send
+// values with them. GED Messenger keeps the files and gives GP1 the link to each; its asset is described by the mail's subject, its person at
 // the origin is the one who sends, by their email (owner, 27/10/2026: "dans la personne à l'origine tu dois récupérer
 // l'adresse email"), and it is purged once GP1 received all of it (same day: "et quand tu crées un asset, purge").
 export const mailPieces = defineGp1Declaration({
@@ -20,7 +20,6 @@ export const mailPieces = defineGp1Declaration({
   namespace: (lot) => lot.namespace,
   method: "PATCH",
   read: (lot: MailPieces) => lot,
-  keys: () => ({}),
   files: (lot) =>
     lot.pieces.map((piece) => ({ filename: piece.name, mimeType: piece.type, category: piece.category, bytes: piece.bytes })),
   asset: (lot) => ({ description: lot.description, actorId: lot.actorId, autoPurge: true }),

@@ -13,7 +13,7 @@ export const envoiDiagnostics = defineGp1Declaration({
     date_dpe: diagnostics.diagnosticsPresents?.find((diagnostic) => diagnostic.type === "dpe")?.dateRealisation,
     date_limit_dpe: diagnostics.dpe?.validite,
   }),
-  regex: {
+  checks: {
     dpe: /^[A-G]$/,
   },
 });

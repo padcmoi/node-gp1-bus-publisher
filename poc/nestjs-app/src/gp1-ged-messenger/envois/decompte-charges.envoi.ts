@@ -13,7 +13,7 @@ export const envoiDecompteCharges = defineGp1Declaration({
     syndic_email: charges.syndic?.email,
     syndic_phone: charges.syndic?.telephone,
   }),
-  regex: {
+  checks: {
     syndic_email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
     syndic_phone: /^\+?\d[\d .-]{8,18}\d$/,
   },

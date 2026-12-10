@@ -1,54 +1,12 @@
 name: node-gp1-bus-publisher-poc
 
 services:
-  rabbitmq:
-    image: rabbitmq:4-management-alpine
-    ports:
-      - "127.0.0.1:${POC_RABBITMQ_PORT:-5672}:5672"
-      - "127.0.0.1:${POC_RABBITMQ_UI_PORT:-15672}:15672"
-    healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
-      interval: 3s
-      timeout: 5s
-      retries: 30
-
-  gp1-reader:
-    build:
-      context: ./gp1-reader
-    restart: unless-stopped
-    environment:
-      PORT: 4020
-      RABBITMQ_PROTOCOL: amqp
-      RABBITMQ_HOST: rabbitmq
-      RABBITMQ_PORT: 5672
-      RABBITMQ_USER: guest
-      RABBITMQ_PASSWORD: guest
-      RABBITMQ_VHOST: /
-      GP1_BUS_QUEUE: gp1.rabbit_bus
-    ports:
-      - "127.0.0.1:${POC_READER_PORT:-4020}:4020"
-    healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4020/received"]
-      interval: 2s
-      timeout: 3s
-      retries: 30
-    depends_on:
-      rabbitmq:
-        condition: service_healthy
-
   ged-messenger:
     build:
       context: ./ged-messenger
     environment:
       PORT: 4030
       API_KEY: poc-ged-messenger-key
-      GP1_QUEUE: gp1.rabbit_bus
-      RABBITMQ_PROTOCOL: amqp
-      RABBITMQ_HOST: rabbitmq
-      RABBITMQ_PORT: 5672
-      RABBITMQ_USER: guest
-      RABBITMQ_PASSWORD: guest
-      RABBITMQ_VHOST: /
       PUBLIC_URL: http://ged-messenger:4030
     ports:
       - "127.0.0.1:${POC_GED_MESSENGER_PORT:-4030}:4030"
@@ -57,9 +15,6 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
-    depends_on:
-      gp1-reader:
-        condition: service_healthy
 
   nestjs-app:
     build:
@@ -67,13 +22,6 @@ services:
       dockerfile: poc/nestjs-app/Dockerfile
     environment:
       PORT: 4010
-      NEST_GP1_BUS_QUEUE: gp1.rabbit_bus
-      NEST_GP1_BUS_PROTOCOL: amqp
-      NEST_GP1_BUS_HOST: rabbitmq
-      NEST_GP1_BUS_PORT: 5672
-      NEST_GP1_BUS_USER: guest
-      NEST_GP1_BUS_PASSWORD: guest
-      NEST_GP1_BUS_VHOST: /
       NEST_GP1_GED_MESSENGER_API_BASE: http://ged-messenger:4030
       NEST_GP1_GED_MESSENGER_API_KEY: poc-ged-messenger-key
     ports:
@@ -96,7 +44,7 @@ services:
     entrypoint: ["node", "prove.mjs"]
     environment:
       APP_URL: http://nestjs-app:4010
-      READER_URL: http://gp1-reader:4020
+      GED_MESSENGER_URL: http://ged-messenger:4030
     depends_on:
       nestjs-app:
         condition: service_healthy

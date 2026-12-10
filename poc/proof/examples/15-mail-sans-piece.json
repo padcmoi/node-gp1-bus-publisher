@@ -10,7 +10,8 @@
   "attendu": {
     "reponse": {
       "sent": false,
-      "reason": "NOTHING_TO_SEND"
+      "reason": "NOTHING_TO_SEND",
+      "processed": false
     },
     "gp1Recoit": null
   }

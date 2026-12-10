@@ -12,7 +12,7 @@ export const envoiBail = defineGp1Declaration({
     rent_price_excluding_charges: bail.loyerMensuel,
     rent_charges_price: bail.chargesMensuelles,
   }),
-  regex: {
+  checks: {
     rent_price_excluding_charges: /^\d+(\.\d+)?$/,
     rent_charges_price: /^\d+(\.\d+)?$/,
   },

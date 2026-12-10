@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 import {
-  Gp1BusPublisher,
+  Gp1GedMessengerPublisher,
   defineGp1Declaration,
   defineGp1Declarations,
-  type Gp1FileContent,
+  type Gp1File,
   type Gp1GedMessengerRequest,
 } from "../src/index.js";
 
@@ -20,6 +20,10 @@ type Asset = {
   documents: Held[];
 };
 
+const BASE = "http://ged-messenger.test";
+const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"] as const;
+const urlOf = (url: string | URL | Request) => (url instanceof Request ? url.url : url.toString());
+const methodOf = (method: string | undefined) => METHODS.find((held) => held === method) ?? "GET";
 const sha = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 function fieldOf(value: unknown, key: string) {
   const held: unknown = typeof value === "object" && value !== null ? Reflect.get(value, key) : undefined;
@@ -104,10 +108,23 @@ function gedMessenger(options: { refuse?: { path: RegExp; code: string } } = {})
     }
     return answer(400, { error: { code: "UNKNOWN_ROUTE", message: request.path } });
   };
-  return { call, assets, calls };
+  /** The same GED Messenger behind its address, as the publisher fetches it. */
+  const fetch = async (url: string | URL | Request, init?: RequestInit) => {
+    const path = urlOf(url).replace(`${BASE}/api/v1`, "");
+    const body = init?.body;
+    const request: Gp1GedMessengerRequest = {
+      method: methodOf(init?.method),
+      path,
+      ...(body instanceof FormData ? { form: body } : {}),
+      ...(typeof body === "string" ? { json: JSON.parse(body) } : {}),
+    };
+    const answered = await call(request);
+    return new Response(JSON.stringify(answered.body), { status: answered.status });
+  };
+  return { call, fetch, assets, calls };
 }
 
-type Lot = { namespace: string; subject: string | null; actor: string; pieces: Gp1FileContent[]; owner?: string | null };
+type Lot = { namespace: string; subject: string | null; actor: string; pieces: Gp1File[]; owner?: string | null };
 
 const pieces = defineGp1Declaration({
   name: "pièces du mail",
@@ -127,14 +144,12 @@ const file = (filename: string, category: string, content: number) => ({
 });
 
 function publisherOn(messenger: ReturnType<typeof gedMessenger>) {
-  return new Gp1BusPublisher<Lot>({
-    queue: undefined,
-    host: undefined,
-    user: undefined,
-    password: undefined,
-    gedMessenger: messenger.call,
+  return new Gp1GedMessengerPublisher<Lot>({
+    apiBase: BASE,
+    apiKey: "test-key",
+    fetch: messenger.fetch,
     declarations: defineGp1Declarations([pieces]),
-    logger: { log: vi.fn(), warn: vi.fn(), error: vi.fn() },
+    logger: { log: vi.fn(), warn: vi.fn() },
   });
 }
 
@@ -153,14 +168,15 @@ describe("files through GED Messenger", () => {
 
     expect(answer).toMatchObject({
       sent: true,
-      via: "ged-messenger",
+      reason: null,
       namespace: "folder:PATCH",
+      keys: ["owner_last_name"],
       assetId: "a-1",
       status: "queued",
       deposited: ["rib.pdf", "cni.pdf", "cni-verso.pdf"],
       already: [],
+      removed: [],
       processed: true,
-      refusal: null,
     });
     expect(messenger.calls.map((call) => `${call.method} ${call.path}`)).toEqual([
       "GET /assets/lookup?namespace=folder&id=4121",
@@ -207,7 +223,7 @@ describe("files through GED Messenger", () => {
 
     const answer = await publisher.send(4121, { ...lot, pieces: [file("bail.pdf", "Bail", 7)] });
 
-    expect(answer).toMatchObject({ deposited: ["bail.pdf"], processed: true });
+    expect(answer).toMatchObject({ deposited: ["bail.pdf"], removed: ["bail.pdf"], processed: true });
     expect(messenger.assets[0]?.documents.map((document) => document.category)).toEqual(["Bail"]);
   });
 
@@ -222,11 +238,11 @@ describe("files through GED Messenger", () => {
 
     const answer = await publisher.send(4121, lot);
 
-    expect(answer).toMatchObject({ sent: false, processed: false, already: ["rib.pdf"] });
+    expect(answer).toMatchObject({ sent: true, processed: false, deposited: [], already: ["rib.pdf"] });
     expect(messenger.calls.map((call) => call.method)).toEqual(["GET"]);
   });
 
-  it("sets the person at the origin again on an asset found under another, and adds the values to its data", async () => {
+  it("sets the person at the origin again on an asset found under another, and joins the values to its unsent data", async () => {
     const messenger = gedMessenger();
     const publisher = publisherOn(messenger);
     await publisher.send(4121, {
@@ -245,7 +261,7 @@ describe("files through GED Messenger", () => {
     });
 
     expect(messenger.calls.filter((call) => call.method === "PATCH").map((call) => call.json)).toEqual([
-      { actorId: "second@example.test", autoPurge: true },
+      { actorId: "second@example.test" },
     ]);
     expect(messenger.calls.filter((call) => call.method === "PUT").map((call) => call.json)).toEqual([
       { data: { owner_last_name: "Exemple" } },
@@ -262,22 +278,19 @@ describe("files through GED Messenger", () => {
     expect(answer).toMatchObject({
       sent: false,
       reason: "CATEGORY_REFUSED",
+      message: "refused",
       namespace: "owner:PATCH",
       assetId: "a-1",
       deposited: ["rib.pdf"],
-      refusal: { code: "CATEGORY_REFUSED", message: "refused" },
     });
   });
 
   it("says GED Messenger did not answer when it cannot be reached", async () => {
-    const publisher = new Gp1BusPublisher<Lot>({
-      queue: undefined,
-      host: undefined,
-      user: undefined,
-      password: undefined,
-      gedMessenger: () => Promise.reject(new Error("connect ECONNREFUSED")),
+    const publisher = new Gp1GedMessengerPublisher<Lot>({
+      apiBase: BASE,
+      apiKey: "test-key",
+      fetch: () => Promise.reject(new Error("connect ECONNREFUSED")),
       declarations: [pieces],
-      logger: { log: vi.fn(), warn: vi.fn(), error: vi.fn() },
     });
 
     const answer = await publisher.send(4121, {
@@ -287,10 +300,130 @@ describe("files through GED Messenger", () => {
       pieces: [file("a.pdf", "RIB", 1)],
     });
 
+    expect(answer).toMatchObject({ sent: false, reason: "GED_MESSENGER_UNAVAILABLE", message: "connect ECONNREFUSED" });
+  });
+});
+
+type Reading = { kind: string; rent?: number | null; zip?: string | null };
+
+const lease = defineGp1Declaration({
+  name: "bail",
+  namespace: "folder",
+  method: "PATCH",
+  match: (reading: Reading) => reading.kind === "lease",
+  read: (reading) => reading,
+  keys: (reading) => ({ rent_price: reading.rent, zip_code: reading.zip }),
+  checks: { zip_code: /^\d{5}$/, rent_price: (value) => typeof value === "number" && value > 0 },
+});
+
+function keysPublisherOn(messenger: ReturnType<typeof gedMessenger>) {
+  return new Gp1GedMessengerPublisher<Reading>({
+    apiBase: `${BASE}/`,
+    apiKey: " test-key ",
+    fetch: messenger.fetch,
+    declarations: [lease],
+    asset: (pk) => ({ description: `Dossier ${pk}`, autoPurge: true }),
+  });
+}
+
+describe("keys through GED Messenger", () => {
+  it("creates the asset with the values that pass their check, never a file", async () => {
+    const messenger = gedMessenger();
+
+    const answer = await keysPublisherOn(messenger).send(4121, { kind: "lease", rent: 750, zip: "13 001" });
+
     expect(answer).toMatchObject({
-      sent: false,
-      reason: "GED_MESSENGER_UNAVAILABLE",
-      refusal: { message: "connect ECONNREFUSED" },
+      declaration: "bail",
+      sent: true,
+      keys: ["rent_price"],
+      rejected: [{ key: "zip_code", check: "/^\\d{5}$/" }],
+      deposited: [],
+      processed: true,
     });
+    expect(messenger.calls.map((call) => call.method)).toEqual(["GET", "POST", "POST"]);
+    expect(messenger.assets[0]?.data).toEqual({ rent_price: 750 });
+    expect(messenger.calls[1]?.json).toEqual({
+      namespace: "folder",
+      id: 4121,
+      method: "PATCH",
+      description: "Dossier 4121",
+      autoPurge: true,
+      data: { rent_price: 750 },
+    });
+  });
+
+  it("puts only the changed values on an asset already delivered, nothing when nothing changed", async () => {
+    const messenger = gedMessenger();
+    const publisher = keysPublisherOn(messenger);
+    await publisher.send(4121, { kind: "lease", rent: 750 });
+    const asset = messenger.assets[0];
+    if (asset) asset.status = "received";
+    messenger.calls.length = 0;
+
+    const same = await publisher.send(4121, { kind: "lease", rent: 750 });
+    const other = await publisher.send(4121, { kind: "lease", rent: 800, zip: "13001" });
+
+    expect(same).toMatchObject({ sent: true, processed: false });
+    expect(other).toMatchObject({ sent: true, processed: true, keys: ["rent_price", "zip_code"] });
+    expect(messenger.calls.map((call) => `${call.method} ${call.path}`)).toEqual([
+      "GET /assets/lookup?namespace=folder&id=4121",
+      "GET /assets/lookup?namespace=folder&id=4121",
+      "PUT /assets/a-1/data",
+      "POST /assets/a-1/process",
+    ]);
+    expect(messenger.calls[2]?.json).toEqual({ data: { rent_price: 800, zip_code: "13001" } });
+  });
+
+  it("sends one record at a time: two inputs sent together are joined, never written over", async () => {
+    const messenger = gedMessenger();
+    const publisher = keysPublisherOn(messenger);
+
+    await Promise.all([
+      publisher.send(4121, { kind: "lease", rent: 750 }),
+      publisher.send(4121, { kind: "lease", zip: "13001" }),
+    ]);
+
+    expect(messenger.assets).toHaveLength(1);
+    expect(messenger.assets[0]?.data).toEqual({ rent_price: 750, zip_code: "13001" });
+  });
+
+  it("says why nothing left: no declaration, nothing read, nothing to send, GED Messenger not configured", async () => {
+    const messenger = gedMessenger();
+    const publisher = keysPublisherOn(messenger);
+    const blind = new Gp1GedMessengerPublisher<Reading>({ apiBase: "", apiKey: undefined, declarations: [lease] });
+
+    expect(await publisher.send(1, { kind: "other" })).toMatchObject({ sent: false, reason: "NO_DECLARATION" });
+    expect(await publisher.send(1, { kind: "lease", rent: null, zip: "" })).toMatchObject({
+      sent: false,
+      reason: "NOTHING_TO_SEND",
+    });
+    expect(await publisher.send(1, { kind: "lease", rent: -3 })).toMatchObject({
+      reason: "NOTHING_TO_SEND",
+      rejected: [{ key: "rent_price", check: "function rent_price" }],
+    });
+    expect(blind.configured).toBe(false);
+    expect(await blind.send(1, { kind: "lease", rent: 750 })).toMatchObject({
+      sent: false,
+      reason: "GED_MESSENGER_NOT_CONFIGURED",
+    });
+    expect(messenger.calls).toHaveLength(0);
+  });
+
+  it("sends the API key under X-Api-Key, at the base address without its trailing slash", async () => {
+    const seen: { url: string; key: string | null }[] = [];
+    const messenger = gedMessenger();
+    const publisher = new Gp1GedMessengerPublisher<Reading>({
+      apiBase: `${BASE}/`,
+      apiKey: " test-key ",
+      fetch: (url, init) => {
+        seen.push({ url: urlOf(url), key: new Headers(init?.headers).get("x-api-key") });
+        return messenger.fetch(url, init);
+      },
+      declarations: [lease],
+    });
+
+    await publisher.send(4121, { kind: "lease", rent: 750 });
+
+    expect(seen[0]).toEqual({ url: `${BASE}/api/v1/assets/lookup?namespace=folder&id=4121`, key: "test-key" });
   });
 });

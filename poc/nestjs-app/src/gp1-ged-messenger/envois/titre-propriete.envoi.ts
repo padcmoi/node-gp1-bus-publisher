@@ -19,7 +19,7 @@ export const envoiTitrePropriete = defineGp1Declaration({
       .filter(Boolean)
       .join(", "),
   }),
-  regex: {
+  checks: {
     zip_code: /^\d{5}$/,
     area: /^\d+(\.\d+)?$/,
     numero_lots_copropriete: /^[\w-]+(, [\w-]+)*$/,

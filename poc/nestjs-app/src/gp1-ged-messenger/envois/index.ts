@@ -12,7 +12,7 @@ import { envoiRib } from "./rib.envoi.js";
 import { envoiTaxeFonciere } from "./taxe-fonciere.envoi.js";
 import { envoiTitrePropriete } from "./titre-propriete.envoi.js";
 
-/** Every kind of file sent to GP1, injected into the publisher. A file read as `autre` has no declaration: nothing is sent for it. */
+/** Every kind of file sent to GP1, injected into the library by Gp1GedMessengerService. A file read as `autre` has no declaration: nothing is sent for it. */
 export const ENVOIS_GP1 = defineGp1Declarations<ResultatLu>([
   envoiTitrePropriete,
   envoiPieceIdentite,

@@ -1,12 +1,18 @@
 {
   "titre": "Diagnostics, classe énergie H (n'existe pas)",
-  "route": "/gp1-bus/lecture/4124",
+  "route": "/gp1-ged-messenger/lecture/4124",
   "corps": {
     "resultat": {
       "typeReel": "diagnostic",
       "diagnostics": {
         "diagnosticsPresents": [
-          { "type": "dpe", "dateRealisation": "2023-02-01", "validiteAffichee": null, "resume": null, "conclusion": null }
+          {
+            "type": "dpe",
+            "dateRealisation": "2023-02-01",
+            "validiteAffichee": null,
+            "resume": null,
+            "conclusion": null
+          }
         ],
         "dpe": {
           "classeEnergie": "H",
@@ -22,10 +28,21 @@
     }
   },
   "attendu": {
-    "reponse": { "sent": true, "rejected": ["dpe"] },
+    "reponse": {
+      "sent": true,
+      "rejected": ["dpe"],
+      "processed": true
+    },
     "gp1Recoit": {
       "namespace": "folder:PATCH",
-      "args": { "pk": 4124, "data": { "date_dpe": "2023-02-01", "date_limit_dpe": "2033-01-31" }, "files": [] }
+      "args": {
+        "pk": 4124,
+        "data": {
+          "date_dpe": "2023-02-01",
+          "date_limit_dpe": "2033-01-31"
+        },
+        "files": []
+      }
     }
   }
 }

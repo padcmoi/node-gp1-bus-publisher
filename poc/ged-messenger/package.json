@@ -5,8 +5,5 @@
   "type": "module",
   "scripts": {
     "start": "node serve.js"
-  },
-  "dependencies": {
-    "amqplib": "^2.4.3"
   }
 }

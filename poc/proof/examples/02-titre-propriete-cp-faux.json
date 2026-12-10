@@ -1,6 +1,6 @@
 {
   "titre": "Titre de propriété, code postal mal lu, adresse vide",
-  "route": "/gp1-bus/lecture/4122",
+  "route": "/gp1-ged-messenger/lecture/4122",
   "corps": {
     "resultat": {
       "typeReel": "acte",
@@ -25,10 +25,21 @@
     }
   },
   "attendu": {
-    "reponse": { "sent": true, "rejected": ["zip_code"] },
+    "reponse": {
+      "sent": true,
+      "rejected": ["zip_code"],
+      "processed": true
+    },
     "gp1Recoit": {
       "namespace": "folder:PATCH",
-      "args": { "pk": 4122, "data": { "city": "Marseille", "area": 31 }, "files": [] }
+      "args": {
+        "pk": 4122,
+        "data": {
+          "city": "Marseille",
+          "area": 31
+        },
+        "files": []
+      }
     }
   }
 }

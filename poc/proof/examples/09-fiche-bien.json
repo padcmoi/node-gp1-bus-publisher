@@ -1,6 +1,6 @@
 {
   "titre": "Fiche d'information du bien",
-  "route": "/gp1-bus/lecture/4121",
+  "route": "/gp1-ged-messenger/lecture/4121",
   "corps": {
     "resultat": {
       "typeReel": "ficheBien",
@@ -21,10 +21,20 @@
     }
   },
   "attendu": {
-    "reponse": { "sent": true, "rejected": [] },
+    "reponse": {
+      "sent": true,
+      "rejected": [],
+      "processed": true
+    },
     "gp1Recoit": {
       "namespace": "folder:PATCH",
-      "args": { "pk": 4121, "data": { "identifiant_fiscal": "130010000001" }, "files": [] }
+      "args": {
+        "pk": 4121,
+        "data": {
+          "identifiant_fiscal": "130010000001"
+        },
+        "files": []
+      }
     }
   }
 }

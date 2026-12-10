@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.0.0-rc.2] - 2026-12-10
+
+### Changed
+
+- The library goes through GP1 GED Messenger only, RabbitMQ and `amqplib` are gone: `Gp1GedMessengerPublisher`, instantiated once by the application's service with GED Messenger's base address and key (`apiBase`, `apiKey`), its declarations, the asset of a record by its pk and its logger, hands each input to GED Messenger (asset found or created, a file left under another category removed, a file already held not deposited again, one deposit per category, the values that changed put in its data, joined to those still unsent, then processed), one record at a time, and answers what it did (`sent`, `reason`, `keys`, `rejected`, `assetId`, `status`, `deposited`, `already`, `removed`, `processed`) without ever throwing for GED Messenger; a declaration is a template that carries keys only, files only or both, `keys` and `files` optional, each key with an optional check, a RegExp or a function (`checks`, formerly `regex`); README, NestJS and Express guides rewritten; the POC proves Parcours PPT's `gp1-ged-messenger` module (keys) and plateforme-mail's (files) against a GED Messenger stand-in, 15 examples then 2 after its restart (10-12-2026)
+
 ## [1.0.0-rc.1] - 2026-12-10
 
 ### Added

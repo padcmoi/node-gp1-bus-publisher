@@ -1,47 +1,16 @@
 // Stands in for GP1 GED Messenger: the routes under /api/v1 the library calls, behind X-Api-Key. It keeps the assets
 // and their files in memory, serves each file at the link GP1 downloads it from (GET /files/:documentId), and when an
-// asset is processed it publishes its values and the files GP1 does not have yet in one message, on its own queue
-// (GP1_QUEUE), as GED Messenger does. GP1's verdict is not played: a file published counts as received.
+// asset is processed it delivers its values and the files GP1 does not have yet in one message, as GED Messenger does
+// on GP1's queue. GP1 is not played: every message delivered is kept and listed (GET /delivered), and a file delivered
+// counts as received. `boot` changes at each start: the store starts empty again.
 import { createHash, randomUUID } from "node:crypto";
 import { createServer } from "node:http";
-import amqplib from "amqplib";
 
-const { PORT, API_KEY, GP1_QUEUE, PUBLIC_URL } = process.env;
-// The broker, field by field, as GED Messenger reads it: an empty protocol is amqps.
-const protocol = process.env.RABBITMQ_PROTOCOL || "amqps";
-const broker = {
-  protocol,
-  hostname: process.env.RABBITMQ_HOST,
-  port: Number(process.env.RABBITMQ_PORT || (protocol === "amqps" ? 5671 : 5672)),
-  username: process.env.RABBITMQ_USER,
-  password: process.env.RABBITMQ_PASSWORD,
-  vhost: process.env.RABBITMQ_VHOST || "/",
-};
+const { PORT, API_KEY, PUBLIC_URL } = process.env;
+const boot = randomUUID();
 const assets = new Map();
 const files = new Map();
-let opening = null;
-
-/** The broker, opened at the first delivery and again after a loss. */
-function channel() {
-  opening ??= amqplib
-    .connect(broker)
-    .then(async (connection) => {
-      const forget = () => {
-        opening = null;
-      };
-      connection.on("error", forget);
-      connection.on("close", forget);
-      const confirm = await connection.createConfirmChannel();
-      confirm.on("error", forget);
-      confirm.on("close", forget);
-      return confirm;
-    })
-    .catch((error) => {
-      opening = null;
-      throw error;
-    });
-  return opening;
-}
+const delivered = [];
 
 const viewOf = (asset) => ({
   data: {
@@ -68,7 +37,7 @@ const viewOf = (asset) => ({
 
 const refusal = (status, code, message) => ({ status, body: { error: { code, message } } });
 
-async function deliver(asset) {
+function deliver(asset) {
   const pending = asset.documents.filter((document) => document.status !== "received");
   if (!pending.length && !asset.dataChanged) return refusal(409, "NOTHING_TO_PROCESS", "GP1 already has everything");
   const message = {
@@ -88,17 +57,11 @@ async function deliver(asset) {
       })),
     },
   };
-  const confirm = await channel();
-  confirm.sendToQueue(GP1_QUEUE, Buffer.from(JSON.stringify(message)), {
-    persistent: true,
-    contentType: "application/json",
-    correlationId: message.correlationId,
-  });
-  await confirm.waitForConfirms();
+  delivered.push(message);
   for (const document of pending) document.status = "received";
   asset.dataChanged = false;
   asset.status = "sent";
-  console.info(`[ged-messenger] ${message.namespace} pk ${asset.id} on ${GP1_QUEUE}, ${pending.length} files`);
+  console.info(`[ged-messenger] ${message.namespace} pk ${asset.id} delivered to GP1, ${pending.length} files`);
   return { status: 200, body: viewOf(asset) };
 }
 
@@ -106,6 +69,7 @@ async function answer(method, url, headers, body) {
   const json = () => JSON.parse(body.toString() || "{}");
   const parts = url.pathname.split("/").filter(Boolean);
   if (method === "GET" && parts[0] === "health") return { status: 200, body: { ok: true } };
+  if (method === "GET" && parts[0] === "delivered") return { status: 200, body: { boot, messages: delivered } };
   if (method === "GET" && parts[0] === "files") {
     const file = files.get(parts[1]);
     return file ? { status: 200, raw: file.bytes, type: file.mimeType } : refusal(404, "FILE_NOT_FOUND", "no such file");
@@ -194,4 +158,4 @@ createServer(async (request, response) => {
     console.error(`[ged-messenger] ${error.message}`);
     response.writeHead(500, { "content-type": "application/json" }).end(JSON.stringify({ error: { code: "INTERNAL" } }));
   }
-}).listen(Number(PORT), () => console.info(`[ged-messenger] on ${PORT}, delivers on ${GP1_QUEUE}`));
+}).listen(Number(PORT), () => console.info(`[ged-messenger] on ${PORT}`));
