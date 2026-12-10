@@ -17,7 +17,8 @@ export class Gp1GedMessengerService {
 
   constructor(@Inject(GP1_GED_MESSENGER_OPTIONS) options: Gp1GedMessengerModuleOptions) {
     this.publisher = new Gp1GedMessengerPublisher<ResultatLu>({
-      ...options,
+      apiBase: options.apiBase,
+      apiKey: options.apiKey,
       declarations: ENVOIS_GP1,
       asset: (numero) => ({ description: `Dossier propriétaire ${numero}`, autoPurge: true }),
       logger: new Logger("Gp1GedMessenger"),

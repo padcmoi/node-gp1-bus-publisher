@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.0.0-rc.3] - 2026-12-10
+
+### Fixed
+
+- The POC's plateforme-mail service no longer reads GED Messenger's base address and key from `process.env`: its module keeps them from the .env and injects them into the service, which hands them to the library when it instantiates it, as Parcours PPT's does; every service of the POC and the NestJS guide name `apiBase` and `apiKey` at the instantiation (10-12-2026)
+
 ## [1.0.0-rc.2] - 2026-12-10
 
 ### Changed
