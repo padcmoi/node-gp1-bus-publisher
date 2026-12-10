@@ -108,9 +108,10 @@ One record at a time: two inputs of the same record sent together are chained, n
 
 ### What `sendAll(pk, inputs)` does
 
-Every input of one record at once: what the declarations read from them is joined per namespace and method, a key
-read from a later input prevailing, files put together, then handed to GED Messenger as one `send` would, so the
-record reaches GP1 in ONE delivery, never one per input. An input no declaration reads is left out. It answers one
+Every input of one record at once, the whole record each time: what the declarations read from them is joined per
+namespace and method, a key read from a later input prevailing, files put together, then handed to GED Messenger,
+its data put even when GED Messenger holds the same ones and the asset processed, so the record reaches GP1 in ONE
+delivery with every value on every call, never one per input and never nothing because GP1 already had them. An input no declaration reads is left out. It answers one
 `Gp1SendAnswer` per namespace and method, its `declaration` naming every declaration joined (`"bail, kbis"`), and an
 empty list when nothing was read.
 

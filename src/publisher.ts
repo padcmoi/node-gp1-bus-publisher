@@ -87,13 +87,13 @@ export class Gp1GedMessengerPublisher<TInput> {
   send(pk: number | string, input: TInput) {
     const found = this.readOf(input);
     if ("answer" in found) return Promise.resolve(found.answer);
-    return this.deliver(pk, found.name, found.method, found.read);
+    return this.deliver(pk, found.name, found.method, found.read, false);
   }
 
   /**
-   * Sends every input of a record at once: what the declarations read from them is joined per namespace and method,
-   * and leaves in ONE delivery to GP1, never one per input. A key read from a later input prevails; an input no
-   * declaration reads is left out. One answer per delivery.
+   * Sends every input of a record at once, the whole record each time: what the declarations read from them is joined
+   * per namespace and method, and leaves in ONE delivery to GP1, never one per input, even when GP1 already has the same
+   * values. A key read from a later input prevails; an input no declaration reads is left out. One answer per delivery.
    */
   sendAll(pk: number | string, inputs: readonly TInput[]) {
     const joined = new Map<string, { names: string[]; method: Gp1Method; read: Gp1Read }>();
@@ -117,11 +117,11 @@ export class Gp1GedMessengerPublisher<TInput> {
         asset: { ...held.read.asset, ...found.read.asset },
       };
     }
-    return Promise.all([...joined.values()].map((held) => this.deliver(pk, held.names.join(", "), held.method, held.read)));
+    return Promise.all([...joined.values()].map((held) => this.deliver(pk, held.names.join(", "), held.method, held.read, true)));
   }
 
   /** Hands what was read to GED Messenger, after the send of the same record still under way. */
-  private deliver(pk: number | string, name: string, method: Gp1Method, read: Gp1Read) {
+  private deliver(pk: number | string, name: string, method: Gp1Method, read: Gp1Read, whole: boolean) {
     const answer: Gp1SendAnswer = {
       ...NOTHING,
       declaration: name,
@@ -150,6 +150,7 @@ export class Gp1GedMessengerPublisher<TInput> {
           data: read.data,
           files: read.files,
           asset: { ...this.options.asset?.(pk), ...read.asset },
+          whole,
         });
         const { refusal, ...asset } = done;
         if (refusal) this.logger.warn(`${where}: GED Messenger refused, ${refusal.code}`);

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.0.0-rc.5] - 2026-12-10
+
+### Changed
+
+- `sendAll` sends the whole record each time: its data are put even when GED Messenger holds the same ones and the asset is processed, so GP1 receives every value in ONE delivery on every call, never nothing because GP1 already had them (`whole` of `deliverThroughGedMessenger`); the POC's Parcours PPT module no longer skips a folder sent with the same readings (10-12-2026)
+
 ## [1.0.0-rc.4] - 2026-12-10
 
 ### Added

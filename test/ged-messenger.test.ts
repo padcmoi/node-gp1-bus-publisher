@@ -424,6 +424,31 @@ describe("keys through GED Messenger", () => {
     expect(messenger.assets[0]?.data).toEqual({ rent_price: 750, society: "SCI TEST", zip_code: "13001" });
   });
 
+  it("sends the whole record again in one delivery, even when GED Messenger holds the same values", async () => {
+    const messenger = gedMessenger();
+    const publisher = keysPublisherOn(messenger);
+    await publisher.sendAll(4121, [
+      { kind: "lease", rent: 750 },
+      { kind: "company", name: "SCI TEST" },
+    ]);
+    const asset = messenger.assets[0];
+    if (asset) asset.status = "received";
+    messenger.calls.length = 0;
+
+    const answers = await publisher.sendAll(4121, [
+      { kind: "lease", rent: 750 },
+      { kind: "company", name: "SCI TEST" },
+    ]);
+
+    expect(answers).toEqual([expect.objectContaining({ sent: true, processed: true })]);
+    expect(messenger.calls.map((call) => `${call.method} ${call.path}`)).toEqual([
+      "GET /assets/lookup?namespace=folder&id=4121",
+      "PUT /assets/a-1/data",
+      "POST /assets/a-1/process",
+    ]);
+    expect(messenger.calls[1]?.json).toEqual({ data: { rent_price: 750, society: "SCI TEST" } });
+  });
+
   it("sends nothing for a record when no declaration reads any of its inputs", async () => {
     const messenger = gedMessenger();
 

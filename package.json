@@ -1,6 +1,6 @@
 {
   "name": "@gestionpratique/node-gp1-bus-publisher",
-  "version": "1.0.0-rc.4",
+  "version": "1.0.0-rc.5",
   "description": "Declare what an application hands GP1 (GP1 keys with optional checks, files under categories, or both) and hand it to GP1 GED Messenger, which delivers it to GP1",
   "license": "MIT",
   "type": "module",

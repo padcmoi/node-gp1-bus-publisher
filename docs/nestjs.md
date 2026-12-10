@@ -132,9 +132,8 @@ export class Gp1GedMessengerService {
 }
 ```
 
-The rest of the application injects `Gp1GedMessengerService` and calls `sendFolder`. Parcours PPT's service also
-keeps the readings each folder was last sent with, and sends nothing when they did not change (the POC's copy,
-`poc/nestjs-app/src/gp1-ged-messenger`). Nothing to close: the library holds no
+The rest of the application injects `Gp1GedMessengerService` and calls `sendFolder`. Each call sends the whole folder in one
+delivery (the POC's copy of Parcours PPT's module, `poc/nestjs-app/src/gp1-ged-messenger`). Nothing to close: the library holds no
 connection, each call is a `fetch`.
 
 ## 4) The route (optional)

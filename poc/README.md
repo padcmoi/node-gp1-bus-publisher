@@ -43,6 +43,7 @@ KEEP=1 ./prove.sh   # leaves the stack running
 | 14 mêmes pièces            | `/mail/pieces/4121`                       | already held: nothing deposited, nothing processed        |
 | 15 aucune pièce            | `/mail/pieces/4121`                       | `NOTHING_TO_SEND`                                         |
 | 16 dossier entier          | `/gp1-ged-messenger/dossier/4126`         | deed, lease, Kbis and RIB of a folder: ONE delivery       |
+| 17 dossier renvoyé         | `/gp1-ged-messenger/dossier/4126`         | the same folder again: ONE delivery, every value again    |
 
 ## Services
 

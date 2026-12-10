@@ -1,0 +1,100 @@
+{
+  "titre": "Le même dossier envoyé de nouveau (synchronisation) : une seule livraison, avec toutes ses valeurs",
+  "route": "/gp1-ged-messenger/dossier/4126",
+  "corps": {
+    "resultats": [
+      {
+        "typeReel": "acte",
+        "acte": {
+          "typeTitre": "acte_complet",
+          "adresse": "12 rue de l'Exemple",
+          "cp": "13001",
+          "ville": "Marseille",
+          "surface": 48.5,
+          "surfaceCarrez": 47.9,
+          "pieces": 2,
+          "anneeConstruction": 1965,
+          "copropriete": true,
+          "lots": [
+            {
+              "num": "78",
+              "nature": "appartement"
+            },
+            {
+              "num": "216",
+              "nature": "cave"
+            }
+          ],
+          "cadastre": null,
+          "natureDetention": "physique",
+          "detenteurs": [],
+          "dateAcquisition": "2019-06-14",
+          "origineProp": "achat",
+          "notaire": null
+        }
+      },
+      {
+        "typeReel": "bail",
+        "bail": {
+          "loyerMensuel": 750,
+          "chargesMensuelles": 60,
+          "typeCharges": "provision",
+          "depotGarantie": 750,
+          "dateEffet": "2024-01-01",
+          "dureeMois": 36,
+          "meuble": false
+        }
+      },
+      {
+        "typeReel": "kbis",
+        "kbis": {
+          "raisonSociale": "SCI EXEMPLE",
+          "formeJuridique": "SCI",
+          "siren": "000000000",
+          "capital": "1000 EUR",
+          "siege": "1 rue de l'Exemple 13001 Marseille",
+          "representants": [
+            {
+              "nom": "Gérant Exemple",
+              "qualite": "gérant"
+            }
+          ],
+          "dateExtrait": "2026-11-02"
+        }
+      },
+      {
+        "typeReel": "rib",
+        "rib": {
+          "titulaire": "Propriétaire Exemple",
+          "adresse": null,
+          "iban": "FR7600000000000000000000000",
+          "bic": "EXEMFRPP"
+        }
+      }
+    ]
+  },
+  "attendu": {
+    "reponse": {
+      "processed": 1,
+      "rejected": []
+    },
+    "gp1Recoit": {
+      "namespace": "folder:PATCH",
+      "args": {
+        "pk": 4126,
+        "data": {
+          "address": "12 rue de l'Exemple",
+          "zip_code": "13001",
+          "city": "Marseille",
+          "area": 48.5,
+          "type_propriete": "copropriete",
+          "numero_lots_copropriete": "78, 216",
+          "rent_price_excluding_charges": 750,
+          "rent_charges_price": 60,
+          "society": "SCI EXEMPLE"
+        },
+        "files": []
+      }
+    }
+  }
+}

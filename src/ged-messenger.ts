@@ -43,6 +43,11 @@ export type Gp1GedMessengerDelivery = {
   data: Record<string, Gp1Value>;
   files: readonly Gp1File[];
   asset: Gp1Asset;
+  /**
+   * The whole record: its data are put even when GED Messenger holds the same ones, and the asset is processed, so GP1
+   * receives every value of it in one delivery, each time.
+   */
+  whole?: boolean;
 };
 
 /** What GED Messenger did with an input: its asset, the files, whether it was processed, or the refusal. */
@@ -209,14 +214,17 @@ export async function deliverThroughGedMessenger(call: Gp1GedMessengerCall, deli
     }
 
     const changed =
-      !created && Object.entries(delivery.data).some(([key, value]) => JSON.stringify(asset.data[key]) !== JSON.stringify(value));
+      !created &&
+      (delivery.whole
+        ? Object.keys(delivery.data).length > 0
+        : Object.entries(delivery.data).some(([key, value]) => JSON.stringify(asset.data[key]) !== JSON.stringify(value)));
     if (changed) {
       const unsent = NOT_DELIVERED.has(asset.status ?? "") ? asset.data : {};
       await ask(call, { method: "PUT", path: `${path}/data`, json: { data: { ...unsent, ...delivery.data } } });
     }
 
     const pending = documents.some((document) => document.status !== RECEIVED);
-    if (fresh.length || pending || changed || asset.status === OPEN) {
+    if (delivery.whole || fresh.length || pending || changed || asset.status === OPEN) {
       const processed = await ask(call, { method: "POST", path: `${path}/process` }).catch((error: unknown) => {
         if (error instanceof Gp1GedMessengerRefusal && error.code === NOTHING_TO_PROCESS) return null;
         throw error;
