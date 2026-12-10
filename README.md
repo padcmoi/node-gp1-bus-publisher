@@ -86,6 +86,7 @@ const publisher = new Gp1GedMessengerPublisher<ResultatLu>({
 });
 
 const answer = await publisher.send(4121, resultat);
+const answers = await publisher.sendAll(4121, resultats); // every reading of folder 4121, in ONE delivery
 ```
 
 `asset` gives the asset of every record from its pk; what a declaration's `asset` returns prevails over it.
@@ -104,6 +105,14 @@ const answer = await publisher.send(4121, resultat);
    open. `NOTHING_TO_PROCESS` is no refusal.
 
 One record at a time: two inputs of the same record sent together are chained, never written over each other.
+
+### What `sendAll(pk, inputs)` does
+
+Every input of one record at once: what the declarations read from them is joined per namespace and method, a key
+read from a later input prevailing, files put together, then handed to GED Messenger as one `send` would, so the
+record reaches GP1 in ONE delivery, never one per input. An input no declaration reads is left out. It answers one
+`Gp1SendAnswer` per namespace and method, its `declaration` naming every declaration joined (`"bail, kbis"`), and an
+empty list when nothing was read.
 
 ### The answer
 

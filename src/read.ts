@@ -1,7 +1,17 @@
-import type { Gp1Check, Gp1Declaration, Gp1File, Gp1Value } from "./declaration.js";
+import type { Gp1Asset, Gp1Check, Gp1Declaration, Gp1File, Gp1Value } from "./declaration.js";
 
 /** A value its check held back: the key and the check, never the value, which may be personal. */
 export type Gp1RejectedValue = { key: string; check: string };
+
+/** What one input carries under its declaration, as `readGp1Declaration` reads it. */
+export type Gp1Read = {
+  namespace: string;
+  data: Record<string, Gp1Value>;
+  keys: string[];
+  rejected: Gp1RejectedValue[];
+  files: readonly Gp1File[];
+  asset: Gp1Asset;
+};
 
 /** Nothing read is not sent: an update never empties a GP1 field. */
 function isRead(value: Gp1Value) {
@@ -53,5 +63,12 @@ export function readGp1Declaration<TInput, TRead, TKeys extends Record<string, G
   }
   const namespace = typeof declaration.namespace === "string" ? declaration.namespace : declaration.namespace(read);
   const files: readonly Gp1File[] = declaration.files?.(read) ?? [];
-  return { namespace, data, keys: Object.keys(data), rejected, files, asset: declaration.asset?.(read) ?? {} };
+  return {
+    namespace,
+    data,
+    keys: Object.keys(data),
+    rejected,
+    files,
+    asset: declaration.asset?.(read) ?? {},
+  } satisfies Gp1Read;
 }

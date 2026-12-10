@@ -1,16 +1,16 @@
 {
   "titre": "Bail dont l'IA n'a rien lu",
-  "route": "/gp1-ged-messenger/lecture/4121",
+  "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultat": {
-      "typeReel": "bail"
-    }
+    "resultats": [
+      {
+        "typeReel": "bail"
+      }
+    ]
   },
   "attendu": {
     "reponse": {
-      "sent": false,
-      "reason": "NOTHING_READ",
-      "processed": false
+      "processed": 0
     },
     "gp1Recoit": null
   }

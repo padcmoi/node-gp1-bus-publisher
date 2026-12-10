@@ -1,34 +1,35 @@
 {
   "titre": "Titre de propriété, code postal mal lu, adresse vide",
-  "route": "/gp1-ged-messenger/lecture/4122",
+  "route": "/gp1-ged-messenger/dossier/4122",
   "corps": {
-    "resultat": {
-      "typeReel": "acte",
-      "acte": {
-        "typeTitre": "attestation",
-        "adresse": "",
-        "cp": "1300",
-        "ville": "Marseille",
-        "surface": 31,
-        "surfaceCarrez": null,
-        "pieces": 1,
-        "anneeConstruction": null,
-        "copropriete": false,
-        "lots": [],
-        "cadastre": null,
-        "natureDetention": "physique",
-        "detenteurs": [],
-        "dateAcquisition": null,
-        "origineProp": "achat",
-        "notaire": null
+    "resultats": [
+      {
+        "typeReel": "acte",
+        "acte": {
+          "typeTitre": "attestation",
+          "adresse": "",
+          "cp": "1300",
+          "ville": "Marseille",
+          "surface": 31,
+          "surfaceCarrez": null,
+          "pieces": 1,
+          "anneeConstruction": null,
+          "copropriete": false,
+          "lots": [],
+          "cadastre": null,
+          "natureDetention": "physique",
+          "detenteurs": [],
+          "dateAcquisition": null,
+          "origineProp": "achat",
+          "notaire": null
+        }
       }
-    }
+    ]
   },
   "attendu": {
     "reponse": {
-      "sent": true,
-      "rejected": ["zip_code"],
-      "processed": true
+      "processed": 1,
+      "rejected": ["zip_code"]
     },
     "gp1Recoit": {
       "namespace": "folder:PATCH",

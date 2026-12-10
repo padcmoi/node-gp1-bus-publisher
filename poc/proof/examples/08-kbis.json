@@ -1,30 +1,31 @@
 {
   "titre": "Kbis",
-  "route": "/gp1-ged-messenger/lecture/4125",
+  "route": "/gp1-ged-messenger/dossier/4125",
   "corps": {
-    "resultat": {
-      "typeReel": "kbis",
-      "kbis": {
-        "raisonSociale": "SCI EXEMPLE",
-        "formeJuridique": "SCI",
-        "siren": "000000000",
-        "capital": "1000 EUR",
-        "siege": "1 rue de l'Exemple 13001 Marseille",
-        "representants": [
-          {
-            "nom": "Gérant Exemple",
-            "qualite": "gérant"
-          }
-        ],
-        "dateExtrait": "2026-11-02"
+    "resultats": [
+      {
+        "typeReel": "kbis",
+        "kbis": {
+          "raisonSociale": "SCI EXEMPLE",
+          "formeJuridique": "SCI",
+          "siren": "000000000",
+          "capital": "1000 EUR",
+          "siege": "1 rue de l'Exemple 13001 Marseille",
+          "representants": [
+            {
+              "nom": "Gérant Exemple",
+              "qualite": "gérant"
+            }
+          ],
+          "dateExtrait": "2026-11-02"
+        }
       }
-    }
+    ]
   },
   "attendu": {
     "reponse": {
-      "sent": true,
-      "rejected": [],
-      "processed": true
+      "processed": 1,
+      "rejected": []
     },
     "gp1Recoit": {
       "namespace": "folder:PATCH",

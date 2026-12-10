@@ -19,4 +19,4 @@ docker compose run --rm proof
 echo "== GED Messenger restarted, the application still reaches it"
 docker compose restart ged-messenger
 docker compose up -d --wait ged-messenger nestjs-app
-docker compose run --rm proof examples/03-bail.json apres-redemarrage/mail-quittance.json
+docker compose run --rm proof apres-redemarrage/dossier-bail.json apres-redemarrage/mail-quittance.json

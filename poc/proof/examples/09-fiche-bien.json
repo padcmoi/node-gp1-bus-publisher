@@ -1,30 +1,31 @@
 {
   "titre": "Fiche d'information du bien",
-  "route": "/gp1-ged-messenger/lecture/4121",
+  "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultat": {
-      "typeReel": "ficheBien",
-      "ficheBien": {
-        "numeroFiscalLocal": "130010000001",
-        "numeroFiscalTitulaire": null,
-        "adresse": "12 rue de l'Exemple",
-        "ville": "Marseille",
-        "departement": "13",
-        "numeroLot": "78",
-        "referencesCadastrales": null,
-        "surface": 48,
-        "pieces": 2,
-        "natureLocal": "appartement",
-        "titulaire": null,
-        "natureDroit": null
+    "resultats": [
+      {
+        "typeReel": "ficheBien",
+        "ficheBien": {
+          "numeroFiscalLocal": "130010000001",
+          "numeroFiscalTitulaire": null,
+          "adresse": "12 rue de l'Exemple",
+          "ville": "Marseille",
+          "departement": "13",
+          "numeroLot": "78",
+          "referencesCadastrales": null,
+          "surface": 48,
+          "pieces": 2,
+          "natureLocal": "appartement",
+          "titulaire": null,
+          "natureDroit": null
+        }
       }
-    }
+    ]
   },
   "attendu": {
     "reponse": {
-      "sent": true,
-      "rejected": [],
-      "processed": true
+      "processed": 1,
+      "rejected": []
     },
     "gp1Recoit": {
       "namespace": "folder:PATCH",

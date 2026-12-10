@@ -1,16 +1,16 @@
 {
   "titre": "Fichier lu comme « autre » (pas de déclaration : rien ne part)",
-  "route": "/gp1-ged-messenger/lecture/4121",
+  "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultat": {
-      "typeReel": "autre"
-    }
+    "resultats": [
+      {
+        "typeReel": "autre"
+      }
+    ]
   },
   "attendu": {
     "reponse": {
-      "sent": false,
-      "reason": "NO_DECLARATION",
-      "processed": false
+      "processed": 0
     },
     "gp1Recoit": null
   }

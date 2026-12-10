@@ -1,22 +1,22 @@
 {
   "titre": "RIB (aucun champ GP1 connu : rien ne part)",
-  "route": "/gp1-ged-messenger/lecture/4121",
+  "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultat": {
-      "typeReel": "rib",
-      "rib": {
-        "titulaire": "Propriétaire Exemple",
-        "adresse": null,
-        "iban": "FR7600000000000000000000000",
-        "bic": "EXEMFRPP"
+    "resultats": [
+      {
+        "typeReel": "rib",
+        "rib": {
+          "titulaire": "Propriétaire Exemple",
+          "adresse": null,
+          "iban": "FR7600000000000000000000000",
+          "bic": "EXEMFRPP"
+        }
       }
-    }
+    ]
   },
   "attendu": {
     "reponse": {
-      "sent": false,
-      "reason": "NOTHING_TO_SEND",
-      "processed": false
+      "processed": 0
     },
     "gp1Recoit": null
   }

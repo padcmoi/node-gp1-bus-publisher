@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.0.0-rc.4] - 2026-12-10
+
+### Added
+
+- `sendAll(pk, inputs)`: every input of one record at once, what the declarations read from them joined per namespace and method (a key read from a later input prevails, files put together), handed to GED Messenger in ONE delivery to GP1 instead of one per input; one `Gp1SendAnswer` per namespace and method, its `declaration` naming every declaration joined; `Gp1Read` exported; the POC's Parcours PPT module sends a folder whose reading is over through it (`POST /gp1-ged-messenger/dossier/:numero`, nothing sent again for the same readings), its examples moved to that route, a whole folder proven in one delivery (example 16) (10-12-2026)
+
 ## [1.0.0-rc.3] - 2026-12-10
 
 ### Fixed

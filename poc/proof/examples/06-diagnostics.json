@@ -1,44 +1,45 @@
 {
   "titre": "Diagnostics (DPE)",
-  "route": "/gp1-ged-messenger/lecture/4121",
+  "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultat": {
-      "typeReel": "diagnostic",
-      "diagnostics": {
-        "diagnosticsPresents": [
-          {
-            "type": "dpe",
-            "dateRealisation": "2024-05-13",
-            "validiteAffichee": "2034-05-12",
-            "resume": "DPE D, GES B",
-            "conclusion": null
-          },
-          {
-            "type": "elec",
-            "dateRealisation": "2024-05-13",
-            "validiteAffichee": null,
-            "resume": null,
-            "conclusion": null
+    "resultats": [
+      {
+        "typeReel": "diagnostic",
+        "diagnostics": {
+          "diagnosticsPresents": [
+            {
+              "type": "dpe",
+              "dateRealisation": "2024-05-13",
+              "validiteAffichee": "2034-05-12",
+              "resume": "DPE D, GES B",
+              "conclusion": null
+            },
+            {
+              "type": "elec",
+              "dateRealisation": "2024-05-13",
+              "validiteAffichee": null,
+              "resume": null,
+              "conclusion": null
+            }
+          ],
+          "dpe": {
+            "classeEnergie": "D",
+            "classeGes": "B",
+            "consommationEnergie": 210,
+            "emissionsGes": 9,
+            "surfaceHabitable": 48.5,
+            "anneeConstruction": 1965,
+            "validite": "2034-05-12",
+            "numeroAdeme": null
           }
-        ],
-        "dpe": {
-          "classeEnergie": "D",
-          "classeGes": "B",
-          "consommationEnergie": 210,
-          "emissionsGes": 9,
-          "surfaceHabitable": 48.5,
-          "anneeConstruction": 1965,
-          "validite": "2034-05-12",
-          "numeroAdeme": null
         }
       }
-    }
+    ]
   },
   "attendu": {
     "reponse": {
-      "sent": true,
-      "rejected": [],
-      "processed": true
+      "processed": 1,
+      "rejected": []
     },
     "gp1Recoit": {
       "namespace": "folder:PATCH",

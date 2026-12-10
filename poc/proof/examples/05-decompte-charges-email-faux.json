@@ -1,25 +1,26 @@
 {
   "titre": "Décompte de charges, e-mail du syndic mal lu",
-  "route": "/gp1-ged-messenger/lecture/4123",
+  "route": "/gp1-ged-messenger/dossier/4123",
   "corps": {
-    "resultat": {
-      "typeReel": "charges",
-      "charges": {
-        "typeDocument": "appel_de_fonds",
-        "lignes": [],
-        "syndic": {
-          "nom": "Cabinet Syndic Exemple",
-          "email": "contact@syndic",
-          "telephone": null
+    "resultats": [
+      {
+        "typeReel": "charges",
+        "charges": {
+          "typeDocument": "appel_de_fonds",
+          "lignes": [],
+          "syndic": {
+            "nom": "Cabinet Syndic Exemple",
+            "email": "contact@syndic",
+            "telephone": null
+          }
         }
       }
-    }
+    ]
   },
   "attendu": {
     "reponse": {
-      "sent": true,
-      "rejected": ["syndic_email"],
-      "processed": true
+      "processed": 1,
+      "rejected": ["syndic_email"]
     },
     "gp1Recoit": {
       "namespace": "folder:PATCH",

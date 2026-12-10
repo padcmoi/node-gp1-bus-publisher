@@ -304,7 +304,7 @@ describe("files through GED Messenger", () => {
   });
 });
 
-type Reading = { kind: string; rent?: number | null; zip?: string | null };
+type Reading = { kind: string; rent?: number | null; zip?: string | null; name?: string | null };
 
 const lease = defineGp1Declaration({
   name: "bail",
@@ -316,12 +316,21 @@ const lease = defineGp1Declaration({
   checks: { zip_code: /^\d{5}$/, rent_price: (value) => typeof value === "number" && value > 0 },
 });
 
+const company = defineGp1Declaration({
+  name: "kbis",
+  namespace: "folder",
+  method: "PATCH",
+  match: (reading: Reading) => reading.kind === "company",
+  read: (reading) => reading,
+  keys: (reading) => ({ society: reading.name }),
+});
+
 function keysPublisherOn(messenger: ReturnType<typeof gedMessenger>) {
   return new Gp1GedMessengerPublisher<Reading>({
     apiBase: `${BASE}/`,
     apiKey: " test-key ",
     fetch: messenger.fetch,
-    declarations: [lease],
+    declarations: defineGp1Declarations<Reading>([lease, company]),
     asset: (pk) => ({ description: `Dossier ${pk}`, autoPurge: true }),
   });
 }
@@ -385,6 +394,41 @@ describe("keys through GED Messenger", () => {
 
     expect(messenger.assets).toHaveLength(1);
     expect(messenger.assets[0]?.data).toEqual({ rent_price: 750, zip_code: "13001" });
+  });
+
+  it("sends every input of a record in one delivery, a later value of a key prevailing", async () => {
+    const messenger = gedMessenger();
+
+    const answers = await keysPublisherOn(messenger).sendAll(4121, [
+      { kind: "lease", rent: 750, zip: "13 001" },
+      { kind: "company", name: "SCI TEST" },
+      { kind: "other" },
+      { kind: "lease", zip: "13001" },
+    ]);
+
+    expect(answers).toEqual([
+      expect.objectContaining({
+        declaration: "bail, kbis",
+        namespace: "folder:PATCH",
+        sent: true,
+        keys: ["rent_price", "society", "zip_code"],
+        rejected: [],
+        processed: true,
+      }),
+    ]);
+    expect(messenger.calls.map((call) => `${call.method} ${call.path}`)).toEqual([
+      "GET /assets/lookup?namespace=folder&id=4121",
+      "POST /assets",
+      "POST /assets/a-1/process",
+    ]);
+    expect(messenger.assets[0]?.data).toEqual({ rent_price: 750, society: "SCI TEST", zip_code: "13001" });
+  });
+
+  it("sends nothing for a record when no declaration reads any of its inputs", async () => {
+    const messenger = gedMessenger();
+
+    expect(await keysPublisherOn(messenger).sendAll(4121, [{ kind: "other" }])).toEqual([]);
+    expect(messenger.calls).toHaveLength(0);
   });
 
   it("says why nothing left: no declaration, nothing read, nothing to send, GED Messenger not configured", async () => {

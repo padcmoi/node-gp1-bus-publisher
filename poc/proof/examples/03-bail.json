@@ -1,25 +1,26 @@
 {
   "titre": "Bail",
-  "route": "/gp1-ged-messenger/lecture/4121",
+  "route": "/gp1-ged-messenger/dossier/4121",
   "corps": {
-    "resultat": {
-      "typeReel": "bail",
-      "bail": {
-        "loyerMensuel": 750,
-        "chargesMensuelles": 60,
-        "typeCharges": "provision",
-        "depotGarantie": 750,
-        "dateEffet": "2024-01-01",
-        "dureeMois": 36,
-        "meuble": false
+    "resultats": [
+      {
+        "typeReel": "bail",
+        "bail": {
+          "loyerMensuel": 750,
+          "chargesMensuelles": 60,
+          "typeCharges": "provision",
+          "depotGarantie": 750,
+          "dateEffet": "2024-01-01",
+          "dureeMois": 36,
+          "meuble": false
+        }
       }
-    }
+    ]
   },
   "attendu": {
     "reponse": {
-      "sent": true,
-      "rejected": [],
-      "processed": true
+      "processed": 1,
+      "rejected": []
     },
     "gp1Recoit": {
       "namespace": "folder:PATCH",

@@ -21,5 +21,5 @@ export {
   type Gp1GedMessengerDone,
   type Gp1GedMessengerRequest,
 } from "./ged-messenger.js";
-export { readGp1Declaration, type Gp1RejectedValue } from "./read.js";
+export { readGp1Declaration, type Gp1Read, type Gp1RejectedValue } from "./read.js";
 export { Gp1GedMessengerPublisher, type Gp1Logger, type Gp1PublisherOptions, type Gp1SendAnswer } from "./publisher.js";

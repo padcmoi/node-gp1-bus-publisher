@@ -125,13 +125,16 @@ export class Gp1GedMessengerService {
     });
   }
 
-  send(numero: number, resultat: ResultatLu) {
-    return this.publisher.send(numero, resultat);
+  /** Every reading of a folder whose reading is over: one delivery to GP1, never one per piece. */
+  sendFolder(numero: number, resultats: readonly ResultatLu[]) {
+    return this.publisher.sendAll(numero, resultats);
   }
 }
 ```
 
-The rest of the application injects `Gp1GedMessengerService` and calls `send`. Nothing to close: the library holds no
+The rest of the application injects `Gp1GedMessengerService` and calls `sendFolder`. Parcours PPT's service also
+keeps the readings each folder was last sent with, and sends nothing when they did not change (the POC's copy,
+`poc/nestjs-app/src/gp1-ged-messenger`). Nothing to close: the library holds no
 connection, each call is a `fetch`.
 
 ## 4) The route (optional)
@@ -141,10 +144,10 @@ connection, each call is a `fetch`.
 export class Gp1GedMessengerController {
   constructor(private readonly gp1GedMessenger: Gp1GedMessengerService) {}
 
-  @Post("lecture/:numero")
+  @Post("dossier/:numero")
   @HttpCode(200)
-  lecture(@Param("numero", ParseIntPipe) numero: number, @Body() corps: { resultat: ResultatLu }) {
-    return this.gp1GedMessenger.send(numero, corps.resultat);
+  dossier(@Param("numero", ParseIntPipe) numero: number, @Body() corps: { resultats: ResultatLu[] }) {
+    return this.gp1GedMessenger.sendFolder(numero, corps.resultats);
   }
 }
 ```
